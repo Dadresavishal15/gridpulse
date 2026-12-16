@@ -34,7 +34,7 @@ def build(destination: Path, server: str, database: str) -> None:
         partition = table["partitions"][0]
         partition["mode"] = "directQuery"
         partition["source"]["expression"] = (
-            f'{connection}{{[Schema="powerbi",Item="{name}"]}}[Data]'
+            f'{connection}{{[Schema="powerbi_live",Item="{name}"]}}[Data]'
         )
     write(path, document)
 

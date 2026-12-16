@@ -138,5 +138,8 @@ def test_fixture_pipeline(settings, monkeypatch):
     assert first_publication["tables"] == 10
     assert publish_powerbi()["refreshed_at"] >= first_publication["refreshed_at"]
     with connect() as db:
-        assert db.execute("select count(*) from powerbi.demand").fetchone()[0] == HOURS
-        assert db.execute('select count(distinct "Month") from powerbi.calendar').fetchone()[0] > 1
+        assert db.execute("select count(*) from powerbi_live.demand").fetchone()[0] == HOURS
+        assert (
+            db.execute('select count(distinct "Month") from powerbi_live.calendar').fetchone()[0]
+            > 1
+        )

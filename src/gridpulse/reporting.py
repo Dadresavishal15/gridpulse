@@ -93,6 +93,7 @@ def publish_powerbi() -> dict:
         with db.transaction():
             db.execute("set transaction isolation level repeatable read")
             db.execute("create schema if not exists powerbi")
+            db.execute("create schema if not exists powerbi_live")
             for table, source in TABLES.items():
                 relation = sql.Identifier("powerbi", table)
                 db.execute(
@@ -106,6 +107,11 @@ def publish_powerbi() -> dict:
                     )
                 )
                 db.execute(sql.SQL("refresh materialized view {}").format(relation))
+                db.execute(
+                    sql.SQL("create or replace view {} as select * from {}").format(
+                        sql.Identifier("powerbi_live", table), relation
+                    )
+                )
             db.execute(
                 "create table if not exists powerbi.publication "
                 "(id boolean primary key check (id), refreshed_at timestamptz not null)"
@@ -118,6 +124,8 @@ def publish_powerbi() -> dict:
             if db.execute("select 1 from pg_roles where rolname = 'gridpulse_powerbi'").fetchone():
                 db.execute("grant usage on schema powerbi to gridpulse_powerbi")
                 db.execute("grant select on all tables in schema powerbi to gridpulse_powerbi")
+                db.execute("grant usage on schema powerbi_live to gridpulse_powerbi")
+                db.execute("grant select on all tables in schema powerbi_live to gridpulse_powerbi")
     return {"tables": len(TABLES), "refreshed_at": refreshed_at}
 
 
