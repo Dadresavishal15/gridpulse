@@ -19,6 +19,8 @@ The fixture dbt run returned 38 passes, one expected historical freshness warnin
 
 The isolated Compose stack passed its health and local S3 round-trip checks. The optional CLI worker image built, and its GridPulse help entry point exited successfully. Airflow registered the GridPulse DAG with zero import errors. Both the manual backfill and the scheduler-created incremental run finished successfully with nine completed tasks each. The incremental ingestion task passed on its automatic second attempt after the isolated configuration was restored. A subsequent SQL audit found 1,045,131 facts matching the Silver row count and zero duplicate natural keys across the four fact tables.
 
+For daily operation, I verified Airflow registered the next 10:00 UTC run and loaded the final PostgreSQL publication task. The full Docker suite passed all 49 tests, including repeat snapshot publication in the fixture database. All ten report tables and their declared model columns resolved through the read-only login in the local warehouse. The live Desktop connection and automatic page refresh still require the first PostgreSQL login.
+
 ## Power BI
 
 Project wiring confirmed five pages, 60 visual containers, 10 semantic model tables and 53 DAX measures. All 71 files with declared JSON schemas passed validation. Desktop imported the latest ten Airflow CSVs. I reopened the saved PBIX and verified all five pages rendered with the embedded model. California ISO, UTC start date, and gradient boosting selections changed their corresponding charts or KPIs. I captured the Executive Overview in the local Power BI delivery folder.
