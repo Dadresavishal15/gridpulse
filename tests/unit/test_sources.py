@@ -39,6 +39,22 @@ def test_get_preserves_exact_body():
     assert raw == [request.get.return_value.content]
 
 
+def test_get_redacts_echoed_api_key_before_archiving():
+    request = Mock()
+    request.get.return_value = response(payload={**EIA, "request": {"api_key": "fixture-token"}})
+    raw = []
+    payload = get_json(
+        request,
+        "https://example.test",
+        {"api_key": "fixture-token"},
+        timeout=3,
+        retries=0,
+        archive=raw.append,
+    )
+    assert b"fixture-token" not in raw[0]
+    assert payload == {**EIA, "request": {"api_key": "[REDACTED]"}}
+
+
 def test_rate_limit_respects_retry_after():
     request = Mock()
     request.get.side_effect = [response(429, headers={"Retry-After": "7"}), response()]

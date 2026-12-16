@@ -1,5 +1,6 @@
 """Retry transient API failures without logging URLs containing credentials."""
 
+import json
 import logging
 import time
 from collections.abc import Callable
@@ -48,9 +49,13 @@ def get_json(
         else:
             status = response.status_code
             if 200 <= status < 300:
-                archive(response.content)
+                body = response.content
+                api_key = params.get("api_key")
+                if api_key:
+                    body = body.replace(api_key.encode(), b"[REDACTED]")
+                archive(body)
                 try:
-                    payload = response.json()
+                    payload = json.loads(body) if body != response.content else response.json()
                 except ValueError:
                     raise SourceError("Source returned invalid JSON") from None
                 if not isinstance(payload, dict) or "error" in payload:
