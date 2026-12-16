@@ -15,7 +15,7 @@ DBT_COMMANDS = ("debug", "compile", "build", "test", "docs generate")
 def parser() -> argparse.ArgumentParser:
     root = argparse.ArgumentParser(description=__doc__)
     commands = root.add_subparsers(dest="command", required=True)
-    for step in ("process", "load", "forecast", "export", "verify"):
+    for step in ("process", "load", "forecast", "export", "verify", "publish-powerbi"):
         commands.add_parser(step)
     for step in ("ingest", "run", "coverage", "analytics", "import-eia"):
         command = commands.add_parser(step)
@@ -47,7 +47,15 @@ def execute(args, settings) -> None:
     from gridpulse.coverage import coverage
     from gridpulse.forecast import train
     from gridpulse.ingest import ingest
-    from gridpulse.reporting import analytics, dbt, exports, track, verify, write_json
+    from gridpulse.reporting import (
+        analytics,
+        dbt,
+        exports,
+        publish_powerbi,
+        track,
+        verify,
+        write_json,
+    )
     from gridpulse.spark_job import process
     from gridpulse.warehouse import load
 
@@ -92,6 +100,7 @@ def execute(args, settings) -> None:
         "dbt": lambda: dbt(settings, "build" if args.command == "run" else args.operation),
         "forecast": lambda: train(settings),
         "export": lambda: exports(settings),
+        "publish-powerbi": publish_powerbi,
         "analytics": lambda: analytics(
             settings,
             {

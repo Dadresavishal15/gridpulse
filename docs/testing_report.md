@@ -2,12 +2,12 @@
 
 ## Python and SQL
 
-- **49 passed** in the latest pytest run on Windows with Python 3.11.9. This includes 48 unit cases and one end-to-end fixture run. `ruff check .`, `ruff format --check .` and `pip check` passed. The added regression test verifies that any API key echoed by a source is redacted before archival.
+- **49 passed** in the latest full test run in Docker with Python 3.11. This includes 48 unit cases and one end-to-end fixture run using a disposable PostgreSQL database. The Windows unit-only rerun passed all 48 cases with a workspace-local pytest temporary path. `ruff check .`, `ruff format --check .` and `pip check` passed. The added regression test verifies that any API key echoed by a source is redacted before archival.
 - The synthetic integration repeated the historical and incremental paths, tested Parquet deduplication and PostgreSQL upserts, built and tested dbt, trained all models, and verified 10 export tables and 26 SQL queries. Its data and metrics were used only for testing.
 - The live run archived original EIA and Open-Meteo source data, converted 1,044,147 Bronze rows into 1,043,787 unique Silver rows, and built the warehouse, forecasts and exports. The first large load hit a JVM heap limit while reading a fuel partition into the driver. The bounded projection and repartitioning completed the full retry.
 - A live PostgreSQL check found equal total and distinct fact-key counts across demand, net generation, fuel and weather. For CISO December 2025 demand, `EXPLAIN (ANALYZE, BUFFERS)` used the demand primary-key bitmap index and returned 744 rows in 1.343 ms on this host.
 - All 26 business queries executed against the live Gold marts. The [query inventory and returned row counts](results/analytics.json) and the [10 analytical exports](results/export.json) record the resulting evidence.
-- An isolated authenticated EIA check accepted all 120 demand region-hours for December 31, 2025 across the five regions. California's published demand forecast, net generation and fuel generation also returned archiveable records. An explicit-date California demand increment moved the isolated checkpoint to January 1, 2026 UTC. The full default-lookback run hit read timeouts. These checks left the historical warehouse and its checkpoints intact.
+- The live EIA retry copied the historical checkpoints into an isolated workspace and applied the default three-day lookback. It read December 29, 2025 through January 2, 2026 UTC, end exclusive, and advanced all 20 checkpoints. The run accepted 480 demand, 480 published forecast, 480 net generation and 3,936 fuel generation records with zero quarantines. California fuel generation required a separate retry at 250 records per page after EIA timeouts. The historical warehouse and its checkpoints were unchanged.
 
 ## dbt
 
@@ -15,8 +15,12 @@
 
 The fixture dbt run returned 38 passes, one expected historical freshness warning and zero errors. An initial debug run found the database connection valid but lacked Git. The final debug run passed all checks with portable Git 2.51.0.
 
+## Docker and Airflow
+
+The isolated Compose stack passed its health and local S3 round-trip checks. The optional CLI worker image built, and its GridPulse help entry point exited successfully. Airflow registered the GridPulse DAG with zero import errors. Both the manual backfill and the scheduler-created incremental run finished successfully with nine completed tasks each. The incremental ingestion task passed on its automatic second attempt after the isolated configuration was restored. A subsequent SQL audit found 1,045,131 facts matching the Silver row count and zero duplicate natural keys across the four fact tables.
+
 ## Power BI
 
-Project wiring confirmed five report pages, 55 visuals, 10 semantic model tables and 53 DAX measures. The schema check validated 66 declared JSON documents against Microsoft’s published definitions. Desktop execution remains a separate acceptance check.
+Project wiring confirmed five pages, 60 visual containers, 10 semantic model tables and 53 DAX measures. All 71 files with declared JSON schemas passed validation. Desktop imported the latest ten Airflow CSVs. I reopened the saved PBIX and verified all five pages rendered with the embedded model. California ISO, UTC start date, and gradient boosting selections changed their corresponding charts or KPIs. I captured the Executive Overview in the local Power BI delivery folder.
 
 [Live source coverage](coverage_report.md) · [Forecast scores](forecast_results.md) · [Deployment evidence](deployment_report.md)

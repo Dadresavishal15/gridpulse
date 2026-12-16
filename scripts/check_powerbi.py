@@ -49,7 +49,11 @@ def check_wiring():
             pos = item["position"]
             assert pos["x"] + pos["width"] <= metadata["width"]
             assert pos["y"] + pos["height"] <= metadata["height"]
-            for role in item["visual"]["query"]["queryState"].values():
+            visual = item["visual"]
+            if visual["visualType"] == "textbox":
+                assert visual["objects"]["general"][0]["properties"]["paragraphs"]
+                continue
+            for role in visual["query"]["queryState"].values():
                 for projection in role["projections"]:
                     for kind, field in projection["field"].items():
                         table = field["Expression"]["SourceRef"]["Entity"]

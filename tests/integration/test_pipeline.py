@@ -14,7 +14,7 @@ import requests
 from gridpulse.coverage import coverage
 from gridpulse.forecast import train
 from gridpulse.ingest import ingest
-from gridpulse.reporting import analytics, dbt, exports
+from gridpulse.reporting import analytics, dbt, exports, publish_powerbi
 from gridpulse.sources import DATASETS, WEATHER_FIELDS
 from gridpulse.spark_job import process
 from gridpulse.warehouse import connect, load
@@ -134,3 +134,9 @@ def test_fixture_pipeline(settings, monkeypatch):
     queries = analytics(settings, {"start": START, "end": END, "region": "CISO", "hot_c": 30})
     assert len(queries) == 26
     assert queries["23_forecast_actual"]["rows"] == 168 * 3
+    first_publication = publish_powerbi()
+    assert first_publication["tables"] == 10
+    assert publish_powerbi()["refreshed_at"] >= first_publication["refreshed_at"]
+    with connect() as db:
+        assert db.execute("select count(*) from powerbi.demand").fetchone()[0] == HOURS
+        assert db.execute('select count(distinct "Month") from powerbi.calendar').fetchone()[0] > 1

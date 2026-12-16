@@ -1,14 +1,27 @@
 {
   "name": "GridPulse",
-  "foreground": "#132442",
-  "background": "#F3F6F8",
-  "tableAccent": "#087975",
+  "foreground": "#142640",
+  "background": "#FFFFFF",
+  "tableAccent": "#087E81",
+  "good": "#197447",
+  "neutral": "#9B4D1E",
+  "bad": "#AE334F",
   "dataColors": [
-    "#087975",
-    "#1D3D70",
-    "#23844B",
-    "#B35221",
-    "#59658E",
-    "#666666"
-  ]
+    "#087E81",
+    "#623EB6",
+    "#245ACA",
+    "#C45B27",
+    "#278450",
+    "#BA4474"
+  ],
+  "textClasses": {
+    "label": {
+      "fontFace": "Segoe UI",
+      "color": "#506682"
+    },
+    "title": {
+      "fontFace": "Segoe UI Semibold",
+      "color": "#142640"
+    }
+  }
 }

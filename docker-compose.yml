@@ -40,6 +40,7 @@ x-airflow: &airflow
 services:
   postgres:
     image: postgres:16.13
+    restart: unless-stopped
     environment:
       POSTGRES_DB: ${POSTGRES_DB:-gridpulse}
       POSTGRES_USER: ${POSTGRES_USER:-gridpulse}
@@ -57,6 +58,7 @@ services:
 
   object-store:
     image: chrislusf/seaweedfs:4.22
+    restart: unless-stopped
     command: ['mini', '-dir=/data', '-master.telemetry=false']
     environment:
       AWS_ACCESS_KEY_ID: ${MINIO_ACCESS_KEY}
@@ -100,6 +102,7 @@ services:
         condition: service_healthy
   airflow-api:
     <<: *airflow
+    restart: unless-stopped
     command: ['airflow', 'api-server']
     ports:
       - '127.0.0.1:${AIRFLOW_PORT:-8080}:8080'
@@ -113,6 +116,7 @@ services:
       retries: 15
   airflow-scheduler:
     <<: *airflow
+    restart: unless-stopped
     command: ['airflow', 'scheduler']
     depends_on:
       airflow-api:
@@ -126,6 +130,7 @@ services:
       retries: 12
   airflow-dag-processor:
     <<: *airflow
+    restart: unless-stopped
     command: ['airflow', 'dag-processor']
     depends_on:
       airflow-api:

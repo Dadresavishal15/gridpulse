@@ -11,6 +11,8 @@ from pathlib import Path
 from tempfile import NamedTemporaryFile
 from uuid import uuid4
 
+from psycopg import sql
+
 from gridpulse.state import state
 from gridpulse.storage import LocalStore
 from gridpulse.warehouse import connect
@@ -27,6 +29,26 @@ TABLES = {
     "forecasts": "gold.mart_forecast_hourly",
     "performance": "gold.mart_forecast_performance",
     "fuel": "warehouse.dim_fuel_type",
+}
+POWERBI_COLUMNS = {
+    "calendar": """
+        , to_char(date_utc, 'YYYY-MM') as "Month", extract(year from date_utc)::bigint as "Year"
+    """,
+    "demand": """
+        , case when local_weekday >= 6 then 'Weekend' else 'Weekday' end as "Day type"
+        , case when local_month in (12, 1, 2) then 'Winter'
+               when local_month <= 5 then 'Spring' when local_month <= 8 then 'Summer'
+               else 'Autumn' end as "Season"
+    """,
+    "weather": """
+        , (5 * floor(temperature_c / 5))::bigint as "Temperature band °C"
+        , case when humidity_pct is not null
+               then least(90, 10 * floor(humidity_pct / 10))::bigint end as "Humidity band %"
+    """,
+    "fuel": """
+        , case when renewable then 'Renewable' when not renewable then 'Nonrenewable'
+               else 'Unclassified' end as "Fuel class"
+    """,
 }
 
 
@@ -60,6 +82,43 @@ def exports(settings) -> dict:
             name: csv_export(db, settings.data / "exports" / f"{name}.csv", query)
             for name, query in queries.items()
         }
+
+
+def publish_powerbi() -> dict:
+    """Atomically replace the local DirectQuery snapshot after pipeline verification."""
+    with connect() as db:
+        # Serialize publishers before taking a consistent snapshot of the source relations.
+        db.autocommit = True
+        db.execute("select pg_advisory_lock(17481, 7852)")
+        with db.transaction():
+            db.execute("set transaction isolation level repeatable read")
+            db.execute("create schema if not exists powerbi")
+            for table, source in TABLES.items():
+                relation = sql.Identifier("powerbi", table)
+                db.execute(
+                    sql.SQL(
+                        "create materialized view if not exists {} as select *{} from {} "
+                        "with no data"
+                    ).format(
+                        relation,
+                        sql.SQL(POWERBI_COLUMNS.get(table, "")),
+                        sql.Identifier(*source.split(".")),
+                    )
+                )
+                db.execute(sql.SQL("refresh materialized view {}").format(relation))
+            db.execute(
+                "create table if not exists powerbi.publication "
+                "(id boolean primary key check (id), refreshed_at timestamptz not null)"
+            )
+            refreshed_at = db.execute(
+                "insert into powerbi.publication values (true, clock_timestamp()) "
+                "on conflict (id) do update set refreshed_at = excluded.refreshed_at "
+                "returning refreshed_at"
+            ).fetchone()[0]
+            if db.execute("select 1 from pg_roles where rolname = 'gridpulse_powerbi'").fetchone():
+                db.execute("grant usage on schema powerbi to gridpulse_powerbi")
+                db.execute("grant select on all tables in schema powerbi to gridpulse_powerbi")
+    return {"tables": len(TABLES), "refreshed_at": refreshed_at}
 
 
 def analytics(settings, params) -> dict:

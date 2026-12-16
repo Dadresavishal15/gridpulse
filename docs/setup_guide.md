@@ -81,7 +81,7 @@ On Linux, download the same URLs with `curl` and pass the downloaded paths to `p
 
 Open [the local Airflow UI](http://localhost:8080). The development user is `gridpulse`. Read the locally generated Simple Auth Manager password privately from `/opt/airflow/simple_auth_manager_passwords.json.generated` inside the API service. Keep it out of shared logs and screenshots.
 
-Open the `gridpulse` DAG and trigger an initial run with mode `backfill`. Supply dates or accept the project defaults. Unpause the DAG after the initial run. Scheduled executions use mode `incremental` and the configured `GRIDPULSE_SCHEDULE` in UTC. The default is 10:00 UTC daily. Each step logs attempts in Airflow and writes local execution status. Run CLI writes while the DAG is idle.
+Open the `gridpulse` DAG and trigger an initial run with mode `backfill`. Supply dates or accept the project defaults. Unpause the DAG after the initial run. Scheduled executions use mode `incremental` and the configured `GRIDPULSE_SCHEDULE` in UTC. The default is 10:00 UTC daily. Keep Docker running at the scheduled time. Each step logs attempts in Airflow and writes local execution status. The final task publishes the PostgreSQL snapshot read by the [local Power BI DirectQuery project](../powerbi/README.md#automatic-local-directquery-refresh). Run CLI writes while the DAG is idle.
 
 Check task imports with `docker compose exec airflow-dag-processor airflow dags list-import-errors`. Review the most recent outputs via `docker compose run --rm worker verify`.
 

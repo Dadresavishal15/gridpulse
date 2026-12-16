@@ -20,7 +20,13 @@ IGNORE = {
     "artifacts",
     "logs",
 }
-CONFIGURED_NAMES = ("EIA_API_KEY", "POSTGRES_PASSWORD", "MINIO_SECRET_KEY", "AIRFLOW_JWT_SECRET")
+CONFIGURED_NAMES = (
+    "EIA_API_KEY",
+    "POSTGRES_PASSWORD",
+    "MINIO_SECRET_KEY",
+    "AIRFLOW_JWT_SECRET",
+    "POWERBI_DB_PASSWORD",
+)
 PATTERNS = (
     re.compile(rb"(?i)api[_-]?key\s*[=:]\s*['\"]?[a-z0-9]{32,}(?![a-z0-9])"),
     re.compile(rb"(?i)postgres(?:ql)?://[^\s:/]+:[^@\s]+@"),

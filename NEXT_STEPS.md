@@ -1,7 +1,9 @@
 # Remaining acceptance checks
 
-1. Complete the four-dataset EIA incremental run using the default checkpoint lookback after the API read timeouts. Authenticated ingestion passed for all four electricity datasets in California, and an explicit-date demand increment advanced its isolated checkpoint. The official balance file history, warehouse and forecasts have already been verified.
-2. Install and start [Docker Desktop with WSL 2](https://docs.docker.com/desktop/setup/install/windows-install/) or use a Linux host with Docker Engine. Run the isolated Compose startup described in the setup guide. Check Airflow imports, a manual backfill, an incremental schedule, task retries and failure recovery. The Compose definition and the native S3 data flow have already been verified.
-3. Install or open [Power BI Desktop](https://learn.microsoft.com/power-bi/fundamentals/desktop-get-the-desktop), open `powerbi/GridPulse.pbip`, select the `data/exports` directory and refresh each page. Check the region, date and model filters before saving a PBIX or capturing screenshots.
+The local acceptance checks are complete. Docker Linux engine 29.10.2 is running. The Compose services are healthy and Airflow 3.1.8 imported the GridPulse DAG with zero errors. The isolated manual backfill and scheduler-created incremental run passed all nine tasks, including automatic recovery on the second ingestion attempt.
+
+Power BI Desktop refreshed the redesigned report from the latest successful Airflow export and saved `artifacts/powerbi-airflow/GridPulse.pbix`. The portable project remains at `powerbi/GridPulse.pbip`.
+
+The live EIA default-lookback retry passed for all four datasets and five regions in an isolated workspace. It advanced all 20 checkpoints to January 2, 2026 UTC without changing the historical warehouse or its checkpoints.
 
 See [PROJECT_STATUS.md](PROJECT_STATUS.md) for the verified criteria and [setup instructions](docs/setup_guide.md) for fresh local commands.

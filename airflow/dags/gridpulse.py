@@ -72,4 +72,9 @@ with DAG(
             bash_command=f"{CLI} verify",
             execution_timeout=timedelta(minutes=5),
         )
+        >> BashOperator(
+            task_id="publish_powerbi",
+            bash_command=f"{CLI} publish-powerbi",
+            execution_timeout=timedelta(minutes=15),
+        )
     )

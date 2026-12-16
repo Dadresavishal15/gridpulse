@@ -12,6 +12,17 @@ ROOT = Path(__file__).resolve().parent
 REPORT = "GridPulse.Report"
 MODEL = "GridPulse.SemanticModel"
 SCHEMA = "https://developer.microsoft.com/json-schemas/fabric/item"
+INK = "#142640"
+MUTED = "#506682"
+CANVAS = "#EDF3F9"
+EDGE = "#D7E3EF"
+ACCENTS = {
+    "Executive Overview": ("#087E81", "#E2F5F2"),
+    "Demand Analysis": ("#245ACA", "#EAF1FF"),
+    "Renewable & Generation": ("#197447", "#E7F6EC"),
+    "Weather & Demand": ("#9B4D1E", "#FFF1E4"),
+    "Forecast Performance": ("#623EB6", "#F1EBFD"),
+}
 
 
 def write(path: str, value: dict) -> None:
@@ -51,16 +62,99 @@ def literal(value: str) -> dict:
     return {"expr": {"Literal": {"Value": value}}}
 
 
-def visual(page: str, kind: str, title: str, references: tuple, position: dict) -> None:
+def text(value: str) -> dict:
+    return literal("'" + value.replace("'", "''") + "'")
+
+
+def color(value: str) -> dict:
+    return {"solid": {"color": text(value)}}
+
+
+def properties(**values) -> list:
+    return [{"properties": values}]
+
+
+def heading(page: str, title: str, accent: str) -> None:
+    name = identifier(f"{page}/masthead")
+    lines = [
+        ("GRIDPULSE  /  U.S. ELECTRICITY", "11pt", accent),
+        (title, "29pt", "#FFFFFF"),
+    ]
+    paragraphs = [
+        {
+            "textRuns": [
+                {
+                    "value": value,
+                    "textStyle": {
+                        "fontFamily": "Segoe UI Semibold",
+                        "fontSize": size,
+                        "color": foreground,
+                    },
+                }
+            ]
+        }
+        for value, size, foreground in lines
+    ]
+    report_part(
+        f"pages/{page}/visuals/{name}/visual.json",
+        "visualContainer/2.5.0",
+        {
+            "name": name,
+            "position": dict(x=24, y=20, width=1392, height=105, z=0, tabOrder=0),
+            "visual": {
+                "visualType": "textbox",
+                "objects": {"general": properties(paragraphs=paragraphs)},
+                "visualContainerObjects": {
+                    "title": properties(show=literal("false")),
+                    "background": properties(
+                        show=literal("true"), color=color(INK), transparency=literal("0D")
+                    ),
+                    "border": properties(
+                        show=literal("true"), color=color(INK), radius=literal("14D")
+                    ),
+                },
+            },
+        },
+    )
+
+
+def visual(
+    page: str, kind: str, title: str, references: tuple, position: dict, palette: tuple
+) -> None:
+    accent, tint = palette
     types = {"card": "card", "bar": "clusteredBarChart", "line": "lineChart", "slicer": "slicer"}
     if kind in {"slicer", "card"}:
         roles = {"Values": references}
     else:
         roles = {"Category": references[:1], "Y": references[1:]}
-    title_properties = {
-        "show": literal("true"),
-        "text": literal("'" + title.replace("'", "''") + "'"),
+    container = {
+        "title": properties(
+            show=literal("true"),
+            text=text(title),
+            fontColor=color(INK),
+            fontSize=literal("12D"),
+            fontFamily=text("Segoe UI Semibold"),
+        ),
+        "background": properties(
+            show=literal("true"),
+            color=color(tint if kind == "card" else "#FFFFFF"),
+            transparency=literal("0D"),
+        ),
+        "border": properties(show=literal("true"), color=color(EDGE), radius=literal("12D")),
     }
+    objects = {}
+    if kind == "card":
+        objects = {
+            "labels": properties(
+                color=color(accent), fontSize=literal("30D"), fontFamily=text("Segoe UI Semibold")
+            ),
+            "categoryLabels": properties(show=literal("false")),
+        }
+    if kind == "slicer":
+        mode = "Between" if references[0] == "calendar.date_utc" else "Dropdown"
+        objects = {"data": properties(mode=text(mode)), "header": properties(show=literal("false"))}
+    if kind == "bar":
+        objects = {"dataPoint": properties(defaultColor=color(accent))}
     name = identifier(f"{page}/{title}")
     report_part(
         f"pages/{page}/visuals/{name}/visual.json",
@@ -76,7 +170,8 @@ def visual(page: str, kind: str, title: str, references: tuple, position: dict) 
                         for role, items in roles.items()
                     }
                 },
-                "visualContainerObjects": {"title": [{"properties": title_properties}]},
+                "objects": objects,
+                "visualContainerObjects": container,
                 "drillFilterOtherVisuals": True,
             },
         },
@@ -91,6 +186,8 @@ def pages() -> None:
         {"pageOrder": ordered, "activePageName": ordered[0]},
     )
     for (title, specs), page in zip(PAGES.items(), ordered, strict=True):
+        palette = ACCENTS[title]
+        height = 881 if title == "Executive Overview" else 1012
         report_part(
             f"pages/{page}/page.json",
             "page/2.0.0",
@@ -99,59 +196,74 @@ def pages() -> None:
                 "displayName": title,
                 "displayOption": "FitToPage",
                 "width": 1440,
-                "height": 1060,
+                "height": height,
+                "objects": {
+                    "background": properties(color=color(CANVAS), transparency=literal("0D")),
+                },
             },
         )
+        heading(page, title, palette[1])
         slicers = [
             ("slicer", "Region", "region.name"),
             ("slicer", "Date (UTC)", "calendar.date_utc"),
         ]
         slicers.extend(spec for spec in specs if spec[0] == "slicer")
-        for index, (kind, heading, *refs) in enumerate(slicers):
+        for index, (kind, label, *refs) in enumerate(slicers, start=1):
             visual(
                 page,
                 kind,
-                heading,
+                label,
                 tuple(refs),
-                dict(x=24 + index * 354, y=20, width=336, height=86, z=index, tabOrder=index),
+                dict(
+                    x=24 + (index - 1) * 354, y=140, width=336, height=86, z=index, tabOrder=index
+                ),
+                palette,
             )
-        index = len(slicers)
+        index = len(slicers) + 1
         cards = [spec for spec in specs if spec[0] == "card"]
-        for card, (kind, heading, *refs) in enumerate(cards):
+        for card, (kind, label, *refs) in enumerate(cards):
             visual(
                 page,
                 kind,
-                heading,
+                label,
                 tuple(refs),
                 dict(
                     x=24 + card * (1408 // len(cards)),
-                    y=122,
+                    y=242,
                     width=(1408 // len(cards)) - 16,
                     height=104,
                     z=index,
                     tabOrder=index,
                 ),
+                palette,
             )
             index += 1
         charts = [spec for spec in specs if spec[0] in {"bar", "line"}]
-        for chart, (kind, heading, *refs) in enumerate(charts):
-            if chart == len(charts) - 1 and chart % 2 == 0:
+        if title == "Executive Overview":
+            charts[0], charts[1] = charts[1], charts[0]
+        for chart, (kind, label, *refs) in enumerate(charts):
+            if title == "Executive Overview" and chart < 2:
+                x, width = ((24, 836), (876, 540))[chart]
+            elif chart == len(charts) - 1 and chart % 2 == 0:
                 x, width = 24, 1392
             else:
                 x, width = 24 + 704 * (chart % 2), 688
             visual(
                 page,
                 kind,
-                heading,
+                label,
                 tuple(refs),
                 dict(
                     x=x,
-                    y=242 + 268 * (chart // 2),
+                    y=(362 + 253 * (chart // 2))
+                    if title == "Executive Overview"
+                    else (362 + 214 * (chart // 2)),
                     width=width,
-                    height=252,
+                    height=237 if title == "Executive Overview" else 198,
                     z=index,
                     tabOrder=index,
                 ),
+                palette,
             )
             index += 1
 
@@ -226,10 +338,17 @@ def main() -> None:
         f"{REPORT}/StaticResources/RegisteredResources/GridPulse.json",
         {
             "name": "GridPulse",
-            "foreground": "#132442",
-            "background": "#F3F6F8",
-            "tableAccent": "#087975",
-            "dataColors": ["#087975", "#1D3D70", "#23844B", "#B35221", "#59658E", "#666666"],
+            "foreground": INK,
+            "background": "#FFFFFF",
+            "tableAccent": "#087E81",
+            "good": "#197447",
+            "neutral": "#9B4D1E",
+            "bad": "#AE334F",
+            "dataColors": ["#087E81", "#623EB6", "#245ACA", "#C45B27", "#278450", "#BA4474"],
+            "textClasses": {
+                "label": {"fontFace": "Segoe UI", "color": MUTED},
+                "title": {"fontFace": "Segoe UI Semibold", "color": INK},
+            },
         },
     )
     pages()
