@@ -136,6 +136,13 @@ def test_fixture_pipeline(settings, monkeypatch):
     assert queries["23_forecast_actual"]["rows"] == 168 * 3
     first_publication = publish_powerbi()
     assert first_publication["tables"] == 10
+    dbt(settings, "build")
+    with connect() as db:
+        assert db.execute("select count(*) from powerbi_live.demand").fetchone()[0] == HOURS
+        assert (
+            db.execute("select refreshed_at from powerbi.publication").fetchone()[0]
+            == (first_publication["refreshed_at"])
+        )
     assert publish_powerbi()["refreshed_at"] >= first_publication["refreshed_at"]
     with connect() as db:
         assert db.execute("select count(*) from powerbi_live.demand").fetchone()[0] == HOURS

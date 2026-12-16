@@ -16,7 +16,7 @@ Set `GridSource` to `PostgreSQL`, `GridServer` to the host and port visible to D
 
 ## Automatic local DirectQuery refresh
 
-The separate DirectQuery project reads regular PostgreSQL views in the `powerbi_live` schema. These views expose the snapshot in the `powerbi` schema to the PostgreSQL connector. The final Airflow task updates all ten reporting relations and the publication timestamp in one transaction after the other pipeline tasks succeed. A failed publication leaves the previous snapshot readable.
+The separate DirectQuery project reads PostgreSQL views in the `powerbi_live` schema. The views read physical snapshot tables that remain available while dbt rebuilds the Gold marts. The final Airflow task replaces the snapshot and updates the publication timestamp in one transaction after the other pipeline tasks succeed. A failed publication leaves the previous snapshot readable.
 
 To bootstrap after a successful pipeline run, run `docker compose run --rm worker publish-powerbi`. Create a dedicated local login with read access to the reporting schema only. In PostgreSQL, create the role `gridpulse_powerbi` with `LOGIN`, set its password with the interactive psql command `\password gridpulse_powerbi`, and run the publication command again to grant schema usage and read access. Store that password locally.
 

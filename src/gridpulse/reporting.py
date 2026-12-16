@@ -93,20 +93,22 @@ def publish_powerbi() -> dict:
         with db.transaction():
             db.execute("set transaction isolation level repeatable read")
             db.execute("create schema if not exists powerbi")
+            db.execute("create schema if not exists powerbi_snapshot")
             db.execute("create schema if not exists powerbi_live")
             for table, source in TABLES.items():
-                relation = sql.Identifier("powerbi", table)
+                relation = sql.Identifier("powerbi_snapshot", table)
+                query = sql.SQL("select *{} from {}").format(
+                    sql.SQL(POWERBI_COLUMNS.get(table, "")), sql.Identifier(*source.split("."))
+                )
                 db.execute(
-                    sql.SQL(
-                        "create materialized view if not exists {} as select *{} from {} "
-                        "with no data"
-                    ).format(
-                        relation,
-                        sql.SQL(POWERBI_COLUMNS.get(table, "")),
-                        sql.Identifier(*source.split(".")),
+                    sql.SQL("create table if not exists {} as {} with no data").format(
+                        relation, query
                     )
                 )
-                db.execute(sql.SQL("refresh materialized view {}").format(relation))
+                # Ordinary tables have no dependency on the dbt relations they were copied from.
+                # DELETE preserves visibility of the previous rows for concurrent readers.
+                db.execute(sql.SQL("delete from {}").format(relation))
+                db.execute(sql.SQL("insert into {} {}").format(relation, query))
                 db.execute(
                     sql.SQL("create or replace view {} as select * from {}").format(
                         sql.Identifier("powerbi_live", table), relation
@@ -122,8 +124,6 @@ def publish_powerbi() -> dict:
                 "returning refreshed_at"
             ).fetchone()[0]
             if db.execute("select 1 from pg_roles where rolname = 'gridpulse_powerbi'").fetchone():
-                db.execute("grant usage on schema powerbi to gridpulse_powerbi")
-                db.execute("grant select on all tables in schema powerbi to gridpulse_powerbi")
                 db.execute("grant usage on schema powerbi_live to gridpulse_powerbi")
                 db.execute("grant select on all tables in schema powerbi_live to gridpulse_powerbi")
     return {"tables": len(TABLES), "refreshed_at": refreshed_at}
