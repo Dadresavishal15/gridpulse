@@ -1,0 +1,1169 @@
+{
+  "compatibilityLevel": 1600,
+  "model": {
+    "culture": "en-US",
+    "defaultPowerBIDataSourceVersion": "powerBI_V3",
+    "tables": [
+      {
+        "name": "region",
+        "columns": [
+          {
+            "name": "region",
+            "dataType": "string",
+            "sourceColumn": "region",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "name",
+            "dataType": "string",
+            "sourceColumn": "name",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "city",
+            "dataType": "string",
+            "sourceColumn": "city",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "timezone",
+            "dataType": "string",
+            "sourceColumn": "timezone",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "latitude",
+            "dataType": "double",
+            "sourceColumn": "latitude",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "longitude",
+            "dataType": "double",
+            "sourceColumn": "longitude",
+            "summarizeBy": "none"
+          }
+        ],
+        "measures": [],
+        "partitions": [
+          {
+            "name": "region",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Input = if GridSource = \"CSV\" then",
+                "        Table.PromoteHeaders(Csv.Document(File.Contents(GridExportFolder & \"\\region.csv\"), [Delimiter=\",\", Encoding=65001]), [PromoteAllScalars=true])",
+                "    else if GridSource = \"PostgreSQL\" then",
+                "        PostgreSQL.Database(GridServer, GridDatabase, [Query=\"select * from warehouse.dim_region\"])",
+                "    else error \"Choose CSV or PostgreSQL in the GridSource parameter\",",
+                "    Normalized = Table.TransformColumns(Input, {{\"region\", each if _ = \"\" then null else _, type any}, {\"name\", each if _ = \"\" then null else _, type any}, {\"city\", each if _ = \"\" then null else _, type any}, {\"timezone\", each if _ = \"\" then null else _, type any}, {\"latitude\", each if _ = \"\" then null else _, type any}, {\"longitude\", each if _ = \"\" then null else _, type any}}),",
+                "    Typed = Table.TransformColumnTypes(Normalized, {{\"region\", type text}, {\"name\", type text}, {\"city\", type text}, {\"timezone\", type text}, {\"latitude\", type number}, {\"longitude\", type number}}, \"en-US\")",
+                "in",
+                "    Typed"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "calendar",
+        "columns": [
+          {
+            "name": "date_utc",
+            "dataType": "dateTime",
+            "sourceColumn": "date_utc",
+            "summarizeBy": "none",
+            "formatString": "yyyy-MM-dd"
+          },
+          {
+            "type": "calculated",
+            "name": "Month",
+            "dataType": "string",
+            "expression": "FORMAT('calendar'[date_utc], \"yyyy-MM\")",
+            "summarizeBy": "none"
+          },
+          {
+            "type": "calculated",
+            "name": "Year",
+            "dataType": "int64",
+            "expression": "YEAR('calendar'[date_utc])",
+            "summarizeBy": "none"
+          }
+        ],
+        "measures": [],
+        "partitions": [
+          {
+            "name": "calendar",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Input = if GridSource = \"CSV\" then",
+                "        Table.PromoteHeaders(Csv.Document(File.Contents(GridExportFolder & \"\\calendar.csv\"), [Delimiter=\",\", Encoding=65001]), [PromoteAllScalars=true])",
+                "    else if GridSource = \"PostgreSQL\" then",
+                "        PostgreSQL.Database(GridServer, GridDatabase, [Query=\"select * from warehouse.dim_calendar\"])",
+                "    else error \"Choose CSV or PostgreSQL in the GridSource parameter\",",
+                "    Normalized = Table.TransformColumns(Input, {{\"date_utc\", each if _ = \"\" then null else _, type any}}),",
+                "    Typed = Table.TransformColumnTypes(Normalized, {{\"date_utc\", type date}}, \"en-US\")",
+                "in",
+                "    Typed"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "demand",
+        "columns": [
+          {
+            "name": "region",
+            "dataType": "string",
+            "sourceColumn": "region",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "observed_at",
+            "dataType": "dateTime",
+            "sourceColumn": "observed_at",
+            "summarizeBy": "none",
+            "formatString": "yyyy-MM-dd HH:mm"
+          },
+          {
+            "name": "date_utc",
+            "dataType": "dateTime",
+            "sourceColumn": "date_utc",
+            "summarizeBy": "none",
+            "formatString": "yyyy-MM-dd"
+          },
+          {
+            "name": "local_hour",
+            "dataType": "int64",
+            "sourceColumn": "local_hour",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "local_weekday",
+            "dataType": "int64",
+            "sourceColumn": "local_weekday",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "local_month",
+            "dataType": "int64",
+            "sourceColumn": "local_month",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "demand_mwh",
+            "dataType": "double",
+            "sourceColumn": "demand_mwh",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "average_mw",
+            "dataType": "double",
+            "sourceColumn": "average_mw",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "eia_forecast_mwh",
+            "dataType": "double",
+            "sourceColumn": "eia_forecast_mwh",
+            "summarizeBy": "none"
+          },
+          {
+            "type": "calculated",
+            "name": "Day type",
+            "dataType": "string",
+            "expression": "IF('demand'[local_weekday]>=6,\"Weekend\",\"Weekday\")",
+            "summarizeBy": "none"
+          },
+          {
+            "type": "calculated",
+            "name": "Season",
+            "dataType": "string",
+            "expression": "SWITCH(TRUE(),'demand'[local_month] IN {12,1,2},\"Winter\",'demand'[local_month]<=5,\"Spring\",'demand'[local_month]<=8,\"Summer\",\"Autumn\")",
+            "summarizeBy": "none"
+          }
+        ],
+        "measures": [
+          {
+            "name": "Observed energy (MWh)",
+            "expression": "SUM('demand'[demand_mwh])",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Observed region-hours",
+            "expression": "COUNTROWS('demand')",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Average demand (MW)",
+            "expression": "AVERAGE('demand'[average_mw])",
+            "formatString": "#,0.0"
+          },
+          {
+            "name": "Peak demand (MW)",
+            "expression": "MAX('demand'[average_mw])",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Minimum demand (MW)",
+            "expression": "MIN('demand'[average_mw])",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Demand volatility (MW)",
+            "expression": "IF(COUNTROWS('demand')>1, STDEV.S('demand'[average_mw]))",
+            "formatString": "#,0.0"
+          },
+          {
+            "name": "Median demand (MW)",
+            "expression": "MEDIAN('demand'[average_mw])",
+            "formatString": "#,0.0"
+          },
+          {
+            "name": "Demand P95 (MW)",
+            "expression": "PERCENTILE.INC('demand'[average_mw],0.95)",
+            "formatString": "#,0.0"
+          },
+          {
+            "name": "Weekday demand (MW)",
+            "expression": "CALCULATE([Average demand (MW)],'demand'[local_weekday]<6)",
+            "formatString": "#,0.0"
+          },
+          {
+            "name": "Weekend demand (MW)",
+            "expression": "CALCULATE([Average demand (MW)],'demand'[local_weekday]>=6)",
+            "formatString": "#,0.0"
+          },
+          {
+            "name": "Weekend demand change",
+            "expression": "DIVIDE([Weekend demand (MW)]-[Weekday demand (MW)],[Weekday demand (MW)])",
+            "formatString": "0.0%"
+          },
+          {
+            "name": "EIA paired forecast hours",
+            "expression": "COUNT('demand'[eia_forecast_mwh])",
+            "formatString": "#,0"
+          },
+          {
+            "name": "EIA benchmark MAE (MWh)",
+            "expression": "AVERAGEX(FILTER('demand', NOT ISBLANK('demand'[eia_forecast_mwh])), ABS('demand'[eia_forecast_mwh]-'demand'[demand_mwh]))",
+            "formatString": "#,0.0"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "demand",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Input = if GridSource = \"CSV\" then",
+                "        Table.PromoteHeaders(Csv.Document(File.Contents(GridExportFolder & \"\\demand.csv\"), [Delimiter=\",\", Encoding=65001]), [PromoteAllScalars=true])",
+                "    else if GridSource = \"PostgreSQL\" then",
+                "        PostgreSQL.Database(GridServer, GridDatabase, [Query=\"select * from gold.mart_hourly_demand\"])",
+                "    else error \"Choose CSV or PostgreSQL in the GridSource parameter\",",
+                "    Normalized = Table.TransformColumns(Input, {{\"region\", each if _ = \"\" then null else _, type any}, {\"observed_at\", each DateTimeZone.RemoveZone(DateTimeZone.SwitchZone(DateTimeZone.From(_, \"en-US\"), 0)), type datetime}, {\"date_utc\", each if _ = \"\" then null else _, type any}, {\"local_hour\", each if _ = \"\" then null else _, type any}, {\"local_weekday\", each if _ = \"\" then null else _, type any}, {\"local_month\", each if _ = \"\" then null else _, type any}, {\"demand_mwh\", each if _ = \"\" then null else _, type any}, {\"average_mw\", each if _ = \"\" then null else _, type any}, {\"eia_forecast_mwh\", each if _ = \"\" then null else _, type any}}),",
+                "    Typed = Table.TransformColumnTypes(Normalized, {{\"region\", type text}, {\"observed_at\", type datetime}, {\"date_utc\", type date}, {\"local_hour\", Int64.Type}, {\"local_weekday\", Int64.Type}, {\"local_month\", Int64.Type}, {\"demand_mwh\", type number}, {\"average_mw\", type number}, {\"eia_forecast_mwh\", type number}}, \"en-US\")",
+                "in",
+                "    Typed"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "daily_demand",
+        "columns": [
+          {
+            "name": "region",
+            "dataType": "string",
+            "sourceColumn": "region",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "date_utc",
+            "dataType": "dateTime",
+            "sourceColumn": "date_utc",
+            "summarizeBy": "none",
+            "formatString": "yyyy-MM-dd"
+          },
+          {
+            "name": "consumption_mwh",
+            "dataType": "double",
+            "sourceColumn": "consumption_mwh",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "average_mw",
+            "dataType": "double",
+            "sourceColumn": "average_mw",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "peak_mw",
+            "dataType": "double",
+            "sourceColumn": "peak_mw",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "minimum_mw",
+            "dataType": "double",
+            "sourceColumn": "minimum_mw",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "observed_hours",
+            "dataType": "int64",
+            "sourceColumn": "observed_hours",
+            "summarizeBy": "none"
+          }
+        ],
+        "measures": [
+          {
+            "name": "Observed days",
+            "expression": "DISTINCTCOUNT('daily_demand'[date_utc])",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Demand coverage",
+            "expression": "DIVIDE(SUM('daily_demand'[observed_hours]), 24*COUNTROWS('calendar')*COUNTROWS('region'))",
+            "formatString": "0.0%"
+          },
+          {
+            "name": "Daily energy (MWh)",
+            "expression": "SUM('daily_demand'[consumption_mwh])",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Maximum regional daily energy (MWh)",
+            "expression": "MAX('daily_demand'[consumption_mwh])",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Year ago energy (MWh)",
+            "expression": "CALCULATE([Daily energy (MWh)],DATEADD('calendar'[date_utc],-1,YEAR))",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Year over year demand change",
+            "expression": "DIVIDE([Daily energy (MWh)]-[Year ago energy (MWh)],[Year ago energy (MWh)])",
+            "formatString": "0.0%"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "daily_demand",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Input = if GridSource = \"CSV\" then",
+                "        Table.PromoteHeaders(Csv.Document(File.Contents(GridExportFolder & \"\\daily_demand.csv\"), [Delimiter=\",\", Encoding=65001]), [PromoteAllScalars=true])",
+                "    else if GridSource = \"PostgreSQL\" then",
+                "        PostgreSQL.Database(GridServer, GridDatabase, [Query=\"select * from gold.mart_daily_demand\"])",
+                "    else error \"Choose CSV or PostgreSQL in the GridSource parameter\",",
+                "    Normalized = Table.TransformColumns(Input, {{\"region\", each if _ = \"\" then null else _, type any}, {\"date_utc\", each if _ = \"\" then null else _, type any}, {\"consumption_mwh\", each if _ = \"\" then null else _, type any}, {\"average_mw\", each if _ = \"\" then null else _, type any}, {\"peak_mw\", each if _ = \"\" then null else _, type any}, {\"minimum_mw\", each if _ = \"\" then null else _, type any}, {\"observed_hours\", each if _ = \"\" then null else _, type any}}),",
+                "    Typed = Table.TransformColumnTypes(Normalized, {{\"region\", type text}, {\"date_utc\", type date}, {\"consumption_mwh\", type number}, {\"average_mw\", type number}, {\"peak_mw\", type number}, {\"minimum_mw\", type number}, {\"observed_hours\", Int64.Type}}, \"en-US\")",
+                "in",
+                "    Typed"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "generation",
+        "columns": [
+          {
+            "name": "region",
+            "dataType": "string",
+            "sourceColumn": "region",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "observed_at",
+            "dataType": "dateTime",
+            "sourceColumn": "observed_at",
+            "summarizeBy": "none",
+            "formatString": "yyyy-MM-dd HH:mm"
+          },
+          {
+            "name": "date_utc",
+            "dataType": "dateTime",
+            "sourceColumn": "date_utc",
+            "summarizeBy": "none",
+            "formatString": "yyyy-MM-dd"
+          },
+          {
+            "name": "fuel",
+            "dataType": "string",
+            "sourceColumn": "fuel",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "fuel_name",
+            "dataType": "string",
+            "sourceColumn": "fuel_name",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "renewable",
+            "dataType": "boolean",
+            "sourceColumn": "renewable",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "value_mwh",
+            "dataType": "double",
+            "sourceColumn": "value_mwh",
+            "summarizeBy": "none"
+          }
+        ],
+        "measures": [
+          {
+            "name": "Fuel generation (MWh)",
+            "expression": "SUM('generation'[value_mwh])",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Solar generation (MWh)",
+            "expression": "CALCULATE([Fuel generation (MWh)],'fuel'[fuel] = \"SUN\")",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Wind generation (MWh)",
+            "expression": "CALCULATE([Fuel generation (MWh)],'fuel'[fuel] = \"WND\")",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Fuel types observed",
+            "expression": "DISTINCTCOUNT('generation'[fuel])",
+            "formatString": "#,0"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "generation",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Input = if GridSource = \"CSV\" then",
+                "        Table.PromoteHeaders(Csv.Document(File.Contents(GridExportFolder & \"\\generation.csv\"), [Delimiter=\",\", Encoding=65001]), [PromoteAllScalars=true])",
+                "    else if GridSource = \"PostgreSQL\" then",
+                "        PostgreSQL.Database(GridServer, GridDatabase, [Query=\"select * from gold.int_hourly_generation\"])",
+                "    else error \"Choose CSV or PostgreSQL in the GridSource parameter\",",
+                "    Normalized = Table.TransformColumns(Input, {{\"region\", each if _ = \"\" then null else _, type any}, {\"observed_at\", each DateTimeZone.RemoveZone(DateTimeZone.SwitchZone(DateTimeZone.From(_, \"en-US\"), 0)), type datetime}, {\"date_utc\", each if _ = \"\" then null else _, type any}, {\"fuel\", each if _ = \"\" then null else _, type any}, {\"fuel_name\", each if _ = \"\" then null else _, type any}, {\"renewable\", each if _ = \"\" then null else _, type any}, {\"value_mwh\", each if _ = \"\" then null else _, type any}}),",
+                "    Typed = Table.TransformColumnTypes(Normalized, {{\"region\", type text}, {\"observed_at\", type datetime}, {\"date_utc\", type date}, {\"fuel\", type text}, {\"fuel_name\", type text}, {\"renewable\", type logical}, {\"value_mwh\", type number}}, \"en-US\")",
+                "in",
+                "    Typed"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "renewables",
+        "columns": [
+          {
+            "name": "region",
+            "dataType": "string",
+            "sourceColumn": "region",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "date_utc",
+            "dataType": "dateTime",
+            "sourceColumn": "date_utc",
+            "summarizeBy": "none",
+            "formatString": "yyyy-MM-dd"
+          },
+          {
+            "name": "renewable_mwh",
+            "dataType": "double",
+            "sourceColumn": "renewable_mwh",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "nonrenewable_mwh",
+            "dataType": "double",
+            "sourceColumn": "nonrenewable_mwh",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "unclassified_mwh",
+            "dataType": "double",
+            "sourceColumn": "unclassified_mwh",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "classified_mwh",
+            "dataType": "double",
+            "sourceColumn": "classified_mwh",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "net_generation_mwh",
+            "dataType": "double",
+            "sourceColumn": "net_generation_mwh",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "renewable_share_pct",
+            "dataType": "double",
+            "sourceColumn": "renewable_share_pct",
+            "summarizeBy": "none"
+          }
+        ],
+        "measures": [
+          {
+            "name": "Net generation (MWh)",
+            "expression": "SUM('renewables'[net_generation_mwh])",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Renewable generation (MWh)",
+            "expression": "SUM('renewables'[renewable_mwh])",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Nonrenewable generation (MWh)",
+            "expression": "SUM('renewables'[nonrenewable_mwh])",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Unclassified generation (MWh)",
+            "expression": "SUM('renewables'[unclassified_mwh])",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Classified generation (MWh)",
+            "expression": "SUM('renewables'[classified_mwh])",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Renewable share",
+            "expression": "VAR R=COALESCE([Renewable generation (MWh)],0) VAR G=[Classified generation (MWh)] RETURN IF(G>0 && R>=0 && R<=G,DIVIDE(R,G))",
+            "formatString": "0.0%"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "renewables",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Input = if GridSource = \"CSV\" then",
+                "        Table.PromoteHeaders(Csv.Document(File.Contents(GridExportFolder & \"\\renewables.csv\"), [Delimiter=\",\", Encoding=65001]), [PromoteAllScalars=true])",
+                "    else if GridSource = \"PostgreSQL\" then",
+                "        PostgreSQL.Database(GridServer, GridDatabase, [Query=\"select * from gold.mart_renewable_share\"])",
+                "    else error \"Choose CSV or PostgreSQL in the GridSource parameter\",",
+                "    Normalized = Table.TransformColumns(Input, {{\"region\", each if _ = \"\" then null else _, type any}, {\"date_utc\", each if _ = \"\" then null else _, type any}, {\"renewable_mwh\", each if _ = \"\" then null else _, type any}, {\"nonrenewable_mwh\", each if _ = \"\" then null else _, type any}, {\"unclassified_mwh\", each if _ = \"\" then null else _, type any}, {\"classified_mwh\", each if _ = \"\" then null else _, type any}, {\"net_generation_mwh\", each if _ = \"\" then null else _, type any}, {\"renewable_share_pct\", each if _ = \"\" then null else _, type any}}),",
+                "    Typed = Table.TransformColumnTypes(Normalized, {{\"region\", type text}, {\"date_utc\", type date}, {\"renewable_mwh\", type number}, {\"nonrenewable_mwh\", type number}, {\"unclassified_mwh\", type number}, {\"classified_mwh\", type number}, {\"net_generation_mwh\", type number}, {\"renewable_share_pct\", type number}}, \"en-US\")",
+                "in",
+                "    Typed"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "weather",
+        "columns": [
+          {
+            "name": "region",
+            "dataType": "string",
+            "sourceColumn": "region",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "observed_at",
+            "dataType": "dateTime",
+            "sourceColumn": "observed_at",
+            "summarizeBy": "none",
+            "formatString": "yyyy-MM-dd HH:mm"
+          },
+          {
+            "name": "date_utc",
+            "dataType": "dateTime",
+            "sourceColumn": "date_utc",
+            "summarizeBy": "none",
+            "formatString": "yyyy-MM-dd"
+          },
+          {
+            "name": "local_month",
+            "dataType": "int64",
+            "sourceColumn": "local_month",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "demand_mwh",
+            "dataType": "double",
+            "sourceColumn": "demand_mwh",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "temperature_c",
+            "dataType": "double",
+            "sourceColumn": "temperature_c",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "humidity_pct",
+            "dataType": "double",
+            "sourceColumn": "humidity_pct",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "precipitation_mm",
+            "dataType": "double",
+            "sourceColumn": "precipitation_mm",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "wind_kmh",
+            "dataType": "double",
+            "sourceColumn": "wind_kmh",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "solar_wm2",
+            "dataType": "double",
+            "sourceColumn": "solar_wm2",
+            "summarizeBy": "none"
+          },
+          {
+            "type": "calculated",
+            "name": "Temperature band °C",
+            "dataType": "int64",
+            "expression": "5*INT('weather'[temperature_c]/5)",
+            "summarizeBy": "none"
+          },
+          {
+            "type": "calculated",
+            "name": "Humidity band %",
+            "dataType": "int64",
+            "expression": "MIN(90,10*INT('weather'[humidity_pct]/10))",
+            "summarizeBy": "none"
+          }
+        ],
+        "measures": [
+          {
+            "name": "Average temperature (°C)",
+            "expression": "AVERAGE('weather'[temperature_c])",
+            "formatString": "#,0.0"
+          },
+          {
+            "name": "Maximum temperature (°C)",
+            "expression": "MAX('weather'[temperature_c])",
+            "formatString": "#,0.0"
+          },
+          {
+            "name": "Minimum temperature (°C)",
+            "expression": "MIN('weather'[temperature_c])",
+            "formatString": "#,0.0"
+          },
+          {
+            "name": "Average humidity",
+            "expression": "DIVIDE(AVERAGE('weather'[humidity_pct]),100)",
+            "formatString": "0.0%"
+          },
+          {
+            "name": "Average wind speed (km/h)",
+            "expression": "AVERAGE('weather'[wind_kmh])",
+            "formatString": "#,0.0"
+          },
+          {
+            "name": "Average solar radiation (W/m²)",
+            "expression": "AVERAGE('weather'[solar_wm2])",
+            "formatString": "#,0.0"
+          },
+          {
+            "name": "Rain hours",
+            "expression": "CALCULATE(COUNTROWS('weather'),'weather'[precipitation_mm]>0)",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Weather paired hours",
+            "expression": "COUNTROWS('weather')",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Weather paired load (MW)",
+            "expression": "AVERAGE('weather'[demand_mwh])",
+            "formatString": "#,0.0"
+          },
+          {
+            "name": "Hot-hour load (MW)",
+            "expression": "CALCULATE([Weather paired load (MW)],'weather'[temperature_c]>=30)",
+            "formatString": "#,0.0"
+          },
+          {
+            "name": "Cold-hour load (MW)",
+            "expression": "CALCULATE([Weather paired load (MW)],'weather'[temperature_c]<=0)",
+            "formatString": "#,0.0"
+          },
+          {
+            "name": "Hot paired hours",
+            "expression": "CALCULATE([Weather paired hours],'weather'[temperature_c]>=30)",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Temperature correlation",
+            "expression": "VAR MX=AVERAGE('weather'[temperature_c]) VAR MY=AVERAGE('weather'[demand_mwh]) VAR Num=SUMX('weather',('weather'[temperature_c]-MX)*('weather'[demand_mwh]-MY)) VAR SX=SUMX('weather',POWER('weather'[temperature_c]-MX,2)) VAR SY=SUMX('weather',POWER('weather'[demand_mwh]-MY,2)) RETURN DIVIDE(Num,SQRT(SX*SY))",
+            "formatString": "0.00"
+          },
+          {
+            "name": "Humidity correlation",
+            "expression": "VAR MX=AVERAGE('weather'[humidity_pct]) VAR MY=AVERAGE('weather'[demand_mwh]) VAR Num=SUMX('weather',('weather'[humidity_pct]-MX)*('weather'[demand_mwh]-MY)) VAR SX=SUMX('weather',POWER('weather'[humidity_pct]-MX,2)) VAR SY=SUMX('weather',POWER('weather'[demand_mwh]-MY,2)) RETURN DIVIDE(Num,SQRT(SX*SY))",
+            "formatString": "0.00"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "weather",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Input = if GridSource = \"CSV\" then",
+                "        Table.PromoteHeaders(Csv.Document(File.Contents(GridExportFolder & \"\\weather.csv\"), [Delimiter=\",\", Encoding=65001]), [PromoteAllScalars=true])",
+                "    else if GridSource = \"PostgreSQL\" then",
+                "        PostgreSQL.Database(GridServer, GridDatabase, [Query=\"select * from gold.mart_weather_demand\"])",
+                "    else error \"Choose CSV or PostgreSQL in the GridSource parameter\",",
+                "    Normalized = Table.TransformColumns(Input, {{\"region\", each if _ = \"\" then null else _, type any}, {\"observed_at\", each DateTimeZone.RemoveZone(DateTimeZone.SwitchZone(DateTimeZone.From(_, \"en-US\"), 0)), type datetime}, {\"date_utc\", each if _ = \"\" then null else _, type any}, {\"local_month\", each if _ = \"\" then null else _, type any}, {\"demand_mwh\", each if _ = \"\" then null else _, type any}, {\"temperature_c\", each if _ = \"\" then null else _, type any}, {\"humidity_pct\", each if _ = \"\" then null else _, type any}, {\"precipitation_mm\", each if _ = \"\" then null else _, type any}, {\"wind_kmh\", each if _ = \"\" then null else _, type any}, {\"solar_wm2\", each if _ = \"\" then null else _, type any}}),",
+                "    Typed = Table.TransformColumnTypes(Normalized, {{\"region\", type text}, {\"observed_at\", type datetime}, {\"date_utc\", type date}, {\"local_month\", Int64.Type}, {\"demand_mwh\", type number}, {\"temperature_c\", type number}, {\"humidity_pct\", type number}, {\"precipitation_mm\", type number}, {\"wind_kmh\", type number}, {\"solar_wm2\", type number}}, \"en-US\")",
+                "in",
+                "    Typed"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "forecasts",
+        "columns": [
+          {
+            "name": "region",
+            "dataType": "string",
+            "sourceColumn": "region",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "model",
+            "dataType": "string",
+            "sourceColumn": "model",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "issue_at",
+            "dataType": "dateTime",
+            "sourceColumn": "issue_at",
+            "summarizeBy": "none",
+            "formatString": "yyyy-MM-dd HH:mm"
+          },
+          {
+            "name": "target_at",
+            "dataType": "dateTime",
+            "sourceColumn": "target_at",
+            "summarizeBy": "none",
+            "formatString": "yyyy-MM-dd HH:mm"
+          },
+          {
+            "name": "date_utc",
+            "dataType": "dateTime",
+            "sourceColumn": "date_utc",
+            "summarizeBy": "none",
+            "formatString": "yyyy-MM-dd"
+          },
+          {
+            "name": "segment",
+            "dataType": "string",
+            "sourceColumn": "segment",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "prediction_mwh",
+            "dataType": "double",
+            "sourceColumn": "prediction_mwh",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "actual_mwh",
+            "dataType": "double",
+            "sourceColumn": "actual_mwh",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "absolute_error_mwh",
+            "dataType": "double",
+            "sourceColumn": "absolute_error_mwh",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "is_current_future",
+            "dataType": "boolean",
+            "sourceColumn": "is_current_future",
+            "summarizeBy": "none"
+          }
+        ],
+        "measures": [
+          {
+            "name": "Test actual load (MW)",
+            "expression": "CALCULATE(AVERAGE('forecasts'[actual_mwh]),'forecasts'[segment]=\"test\")",
+            "formatString": "#,0.0"
+          },
+          {
+            "name": "Test forecast load (MW)",
+            "expression": "CALCULATE(AVERAGE('forecasts'[prediction_mwh]),'forecasts'[segment]=\"test\")",
+            "formatString": "#,0.0"
+          },
+          {
+            "name": "Future forecast load (MW)",
+            "expression": "CALCULATE(AVERAGE('forecasts'[prediction_mwh]),'forecasts'[is_current_future]=TRUE())",
+            "formatString": "#,0.0"
+          },
+          {
+            "name": "Test samples",
+            "expression": "CALCULATE(COUNT('forecasts'[actual_mwh]),'forecasts'[segment]=\"test\")",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Test MAE (MWh)",
+            "expression": "CALCULATE(AVERAGE('forecasts'[absolute_error_mwh]),'forecasts'[segment]=\"test\")",
+            "formatString": "#,0.0"
+          },
+          {
+            "name": "Test RMSE (MWh)",
+            "expression": "SQRT(CALCULATE(AVERAGEX(FILTER('forecasts',NOT ISBLANK('forecasts'[actual_mwh])),POWER('forecasts'[absolute_error_mwh],2)),'forecasts'[segment]=\"test\"))",
+            "formatString": "#,0.0"
+          },
+          {
+            "name": "Test WAPE",
+            "expression": "CALCULATE(DIVIDE(SUM('forecasts'[absolute_error_mwh]),SUMX('forecasts',ABS('forecasts'[actual_mwh]))),'forecasts'[segment]=\"test\")",
+            "formatString": "0.0%"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "forecasts",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Input = if GridSource = \"CSV\" then",
+                "        Table.PromoteHeaders(Csv.Document(File.Contents(GridExportFolder & \"\\forecasts.csv\"), [Delimiter=\",\", Encoding=65001]), [PromoteAllScalars=true])",
+                "    else if GridSource = \"PostgreSQL\" then",
+                "        PostgreSQL.Database(GridServer, GridDatabase, [Query=\"select * from gold.mart_forecast_hourly\"])",
+                "    else error \"Choose CSV or PostgreSQL in the GridSource parameter\",",
+                "    Normalized = Table.TransformColumns(Input, {{\"region\", each if _ = \"\" then null else _, type any}, {\"model\", each if _ = \"\" then null else _, type any}, {\"issue_at\", each DateTimeZone.RemoveZone(DateTimeZone.SwitchZone(DateTimeZone.From(_, \"en-US\"), 0)), type datetime}, {\"target_at\", each DateTimeZone.RemoveZone(DateTimeZone.SwitchZone(DateTimeZone.From(_, \"en-US\"), 0)), type datetime}, {\"date_utc\", each if _ = \"\" then null else _, type any}, {\"segment\", each if _ = \"\" then null else _, type any}, {\"prediction_mwh\", each if _ = \"\" then null else _, type any}, {\"actual_mwh\", each if _ = \"\" then null else _, type any}, {\"absolute_error_mwh\", each if _ = \"\" then null else _, type any}, {\"is_current_future\", each if _ = \"\" then null else _, type any}}),",
+                "    Typed = Table.TransformColumnTypes(Normalized, {{\"region\", type text}, {\"model\", type text}, {\"issue_at\", type datetime}, {\"target_at\", type datetime}, {\"date_utc\", type date}, {\"segment\", type text}, {\"prediction_mwh\", type number}, {\"actual_mwh\", type number}, {\"absolute_error_mwh\", type number}, {\"is_current_future\", type logical}}, \"en-US\")",
+                "in",
+                "    Typed"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "performance",
+        "columns": [
+          {
+            "name": "region",
+            "dataType": "string",
+            "sourceColumn": "region",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "model",
+            "dataType": "string",
+            "sourceColumn": "model",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "issue_at",
+            "dataType": "dateTime",
+            "sourceColumn": "issue_at",
+            "summarizeBy": "none",
+            "formatString": "yyyy-MM-dd HH:mm"
+          },
+          {
+            "name": "date_utc",
+            "dataType": "dateTime",
+            "sourceColumn": "date_utc",
+            "summarizeBy": "none",
+            "formatString": "yyyy-MM-dd"
+          },
+          {
+            "name": "segment",
+            "dataType": "string",
+            "sourceColumn": "segment",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "samples",
+            "dataType": "int64",
+            "sourceColumn": "samples",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "mae",
+            "dataType": "double",
+            "sourceColumn": "mae",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "rmse",
+            "dataType": "double",
+            "sourceColumn": "rmse",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "wape_pct",
+            "dataType": "double",
+            "sourceColumn": "wape_pct",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "mape_pct",
+            "dataType": "double",
+            "sourceColumn": "mape_pct",
+            "summarizeBy": "none"
+          }
+        ],
+        "measures": [
+          {
+            "name": "Validation mean WAPE",
+            "expression": "DIVIDE(CALCULATE(AVERAGE('performance'[wape_pct]),'performance'[segment]=\"validation\"),100)",
+            "formatString": "0.0%"
+          },
+          {
+            "name": "Validation windows",
+            "expression": "CALCULATE(COUNTROWS('performance'),'performance'[segment]=\"validation\")",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Forecast models evaluated",
+            "expression": "DISTINCTCOUNT('performance'[model])",
+            "formatString": "#,0"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "performance",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Input = if GridSource = \"CSV\" then",
+                "        Table.PromoteHeaders(Csv.Document(File.Contents(GridExportFolder & \"\\performance.csv\"), [Delimiter=\",\", Encoding=65001]), [PromoteAllScalars=true])",
+                "    else if GridSource = \"PostgreSQL\" then",
+                "        PostgreSQL.Database(GridServer, GridDatabase, [Query=\"select * from gold.mart_forecast_performance\"])",
+                "    else error \"Choose CSV or PostgreSQL in the GridSource parameter\",",
+                "    Normalized = Table.TransformColumns(Input, {{\"region\", each if _ = \"\" then null else _, type any}, {\"model\", each if _ = \"\" then null else _, type any}, {\"issue_at\", each DateTimeZone.RemoveZone(DateTimeZone.SwitchZone(DateTimeZone.From(_, \"en-US\"), 0)), type datetime}, {\"date_utc\", each if _ = \"\" then null else _, type any}, {\"segment\", each if _ = \"\" then null else _, type any}, {\"samples\", each if _ = \"\" then null else _, type any}, {\"mae\", each if _ = \"\" then null else _, type any}, {\"rmse\", each if _ = \"\" then null else _, type any}, {\"wape_pct\", each if _ = \"\" then null else _, type any}, {\"mape_pct\", each if _ = \"\" then null else _, type any}}),",
+                "    Typed = Table.TransformColumnTypes(Normalized, {{\"region\", type text}, {\"model\", type text}, {\"issue_at\", type datetime}, {\"date_utc\", type date}, {\"segment\", type text}, {\"samples\", Int64.Type}, {\"mae\", type number}, {\"rmse\", type number}, {\"wape_pct\", type number}, {\"mape_pct\", type number}}, \"en-US\")",
+                "in",
+                "    Typed"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "fuel",
+        "columns": [
+          {
+            "name": "fuel",
+            "dataType": "string",
+            "sourceColumn": "fuel",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "fuel_name",
+            "dataType": "string",
+            "sourceColumn": "fuel_name",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "renewable",
+            "dataType": "boolean",
+            "sourceColumn": "renewable",
+            "summarizeBy": "none"
+          },
+          {
+            "type": "calculated",
+            "name": "Fuel class",
+            "dataType": "string",
+            "expression": "IF(ISBLANK('fuel'[renewable]),\"Unclassified\",IF('fuel'[renewable],\"Renewable\",\"Nonrenewable\"))",
+            "summarizeBy": "none"
+          }
+        ],
+        "measures": [],
+        "partitions": [
+          {
+            "name": "fuel",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Input = if GridSource = \"CSV\" then",
+                "        Table.PromoteHeaders(Csv.Document(File.Contents(GridExportFolder & \"\\fuel.csv\"), [Delimiter=\",\", Encoding=65001]), [PromoteAllScalars=true])",
+                "    else if GridSource = \"PostgreSQL\" then",
+                "        PostgreSQL.Database(GridServer, GridDatabase, [Query=\"select * from warehouse.dim_fuel_type\"])",
+                "    else error \"Choose CSV or PostgreSQL in the GridSource parameter\",",
+                "    Normalized = Table.TransformColumns(Input, {{\"fuel\", each if _ = \"\" then null else _, type any}, {\"fuel_name\", each if _ = \"\" then null else _, type any}, {\"renewable\", each if _ = \"\" then null else _, type any}}),",
+                "    Typed = Table.TransformColumnTypes(Normalized, {{\"fuel\", type text}, {\"fuel_name\", type text}, {\"renewable\", type logical}}, \"en-US\")",
+                "in",
+                "    Typed"
+              ]
+            }
+          }
+        ]
+      }
+    ],
+    "relationships": [
+      {
+        "name": "demand_region",
+        "fromTable": "demand",
+        "fromColumn": "region",
+        "toTable": "region",
+        "toColumn": "region"
+      },
+      {
+        "name": "demand_calendar",
+        "fromTable": "demand",
+        "fromColumn": "date_utc",
+        "toTable": "calendar",
+        "toColumn": "date_utc"
+      },
+      {
+        "name": "daily_demand_region",
+        "fromTable": "daily_demand",
+        "fromColumn": "region",
+        "toTable": "region",
+        "toColumn": "region"
+      },
+      {
+        "name": "daily_demand_calendar",
+        "fromTable": "daily_demand",
+        "fromColumn": "date_utc",
+        "toTable": "calendar",
+        "toColumn": "date_utc"
+      },
+      {
+        "name": "generation_region",
+        "fromTable": "generation",
+        "fromColumn": "region",
+        "toTable": "region",
+        "toColumn": "region"
+      },
+      {
+        "name": "generation_calendar",
+        "fromTable": "generation",
+        "fromColumn": "date_utc",
+        "toTable": "calendar",
+        "toColumn": "date_utc"
+      },
+      {
+        "name": "generation_fuel",
+        "fromTable": "generation",
+        "fromColumn": "fuel",
+        "toTable": "fuel",
+        "toColumn": "fuel"
+      },
+      {
+        "name": "renewables_region",
+        "fromTable": "renewables",
+        "fromColumn": "region",
+        "toTable": "region",
+        "toColumn": "region"
+      },
+      {
+        "name": "renewables_calendar",
+        "fromTable": "renewables",
+        "fromColumn": "date_utc",
+        "toTable": "calendar",
+        "toColumn": "date_utc"
+      },
+      {
+        "name": "weather_region",
+        "fromTable": "weather",
+        "fromColumn": "region",
+        "toTable": "region",
+        "toColumn": "region"
+      },
+      {
+        "name": "weather_calendar",
+        "fromTable": "weather",
+        "fromColumn": "date_utc",
+        "toTable": "calendar",
+        "toColumn": "date_utc"
+      },
+      {
+        "name": "forecasts_region",
+        "fromTable": "forecasts",
+        "fromColumn": "region",
+        "toTable": "region",
+        "toColumn": "region"
+      },
+      {
+        "name": "forecasts_calendar",
+        "fromTable": "forecasts",
+        "fromColumn": "date_utc",
+        "toTable": "calendar",
+        "toColumn": "date_utc"
+      },
+      {
+        "name": "performance_region",
+        "fromTable": "performance",
+        "fromColumn": "region",
+        "toTable": "region",
+        "toColumn": "region"
+      },
+      {
+        "name": "performance_calendar",
+        "fromTable": "performance",
+        "fromColumn": "date_utc",
+        "toTable": "calendar",
+        "toColumn": "date_utc"
+      }
+    ],
+    "expressions": [
+      {
+        "name": "GridSource",
+        "kind": "m",
+        "expression": "\"CSV\" meta [IsParameterQuery=true, Type=\"Text\", IsParameterQueryRequired=true]"
+      },
+      {
+        "name": "GridExportFolder",
+        "kind": "m",
+        "expression": "\"C:\\GridPulse\\data\\exports\" meta [IsParameterQuery=true, Type=\"Text\", IsParameterQueryRequired=true]"
+      },
+      {
+        "name": "GridServer",
+        "kind": "m",
+        "expression": "\"localhost:5432\" meta [IsParameterQuery=true, Type=\"Text\", IsParameterQueryRequired=true]"
+      },
+      {
+        "name": "GridDatabase",
+        "kind": "m",
+        "expression": "\"gridpulse\" meta [IsParameterQuery=true, Type=\"Text\", IsParameterQueryRequired=true]"
+      }
+    ]
+  }
+}

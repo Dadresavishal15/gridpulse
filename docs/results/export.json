@@ -1,0 +1,123 @@
+{
+  "calendar": {
+    "rows": 738,
+    "columns": [
+      "date_utc"
+    ]
+  },
+  "region": {
+    "rows": 5,
+    "columns": [
+      "region",
+      "name",
+      "city",
+      "timezone",
+      "latitude",
+      "longitude"
+    ]
+  },
+  "demand": {
+    "rows": 87457,
+    "columns": [
+      "region",
+      "observed_at",
+      "date_utc",
+      "local_hour",
+      "local_weekday",
+      "local_month",
+      "demand_mwh",
+      "average_mw",
+      "eia_forecast_mwh"
+    ]
+  },
+  "daily_demand": {
+    "rows": 3653,
+    "columns": [
+      "region",
+      "date_utc",
+      "consumption_mwh",
+      "average_mw",
+      "peak_mw",
+      "minimum_mw",
+      "observed_hours"
+    ]
+  },
+  "generation": {
+    "rows": 693555,
+    "columns": [
+      "region",
+      "observed_at",
+      "fuel",
+      "fuel_name",
+      "renewable",
+      "value_mwh",
+      "date_utc"
+    ]
+  },
+  "renewables": {
+    "rows": 3653,
+    "columns": [
+      "region",
+      "date_utc",
+      "renewable_mwh",
+      "nonrenewable_mwh",
+      "unclassified_mwh",
+      "classified_mwh",
+      "net_generation_mwh",
+      "renewable_share_pct"
+    ]
+  },
+  "weather": {
+    "rows": 87457,
+    "columns": [
+      "region",
+      "observed_at",
+      "date_utc",
+      "local_month",
+      "demand_mwh",
+      "temperature_c",
+      "humidity_pct",
+      "precipitation_mm",
+      "wind_kmh",
+      "solar_wm2"
+    ]
+  },
+  "forecasts": {
+    "rows": 10920,
+    "columns": [
+      "region",
+      "model",
+      "issue_at",
+      "target_at",
+      "segment",
+      "date_utc",
+      "prediction_mwh",
+      "actual_mwh",
+      "absolute_error_mwh",
+      "is_current_future"
+    ]
+  },
+  "performance": {
+    "rows": 60,
+    "columns": [
+      "region",
+      "model",
+      "issue_at",
+      "date_utc",
+      "segment",
+      "samples",
+      "mae",
+      "rmse",
+      "wape_pct",
+      "mape_pct"
+    ]
+  },
+  "fuel": {
+    "rows": 11,
+    "columns": [
+      "fuel",
+      "fuel_name",
+      "renewable"
+    ]
+  }
+}

@@ -1,0 +1,832 @@
+{
+  "CISO": {
+    "status": "trained",
+    "selected_model": "gradient_boosting",
+    "windows": [
+      {
+        "model": "seasonal_naive",
+        "segment": "validation",
+        "issue_at": "2025-12-03T23:00:00+00:00",
+        "samples": 168,
+        "mae": 1517.047619047619,
+        "rmse": 1982.6177590679017,
+        "wape_pct": 5.9276749416975365,
+        "mape_pct": 5.794587024178383
+      },
+      {
+        "model": "gradient_boosting",
+        "segment": "validation",
+        "issue_at": "2025-12-03T23:00:00+00:00",
+        "samples": 168,
+        "mae": 1003.6209817324374,
+        "rmse": 1284.9145986737126,
+        "wape_pct": 3.9215241958667293,
+        "mape_pct": 3.7877069262218566
+      },
+      {
+        "model": "holt_winters",
+        "segment": "validation",
+        "issue_at": "2025-12-03T23:00:00+00:00",
+        "samples": 168,
+        "mae": 1239.0135099151241,
+        "rmse": 1590.3845588747997,
+        "wape_pct": 4.841291231028955,
+        "mape_pct": 4.7139000164443186
+      },
+      {
+        "model": "eia_published",
+        "segment": "validation",
+        "start_target_at": "2025-12-04T00:00:00+00:00",
+        "samples": 168,
+        "mae": 2214.0773809523807,
+        "rmse": 3399.5765133672303,
+        "wape_pct": 8.651232067645976,
+        "mape_pct": 8.24349823055351
+      },
+      {
+        "model": "seasonal_naive",
+        "segment": "validation",
+        "issue_at": "2025-12-10T23:00:00+00:00",
+        "samples": 168,
+        "mae": 572.577380952381,
+        "rmse": 825.2625087409057,
+        "wape_pct": 2.2081302753936245,
+        "mape_pct": 2.1035500885955334
+      },
+      {
+        "model": "gradient_boosting",
+        "segment": "validation",
+        "issue_at": "2025-12-10T23:00:00+00:00",
+        "samples": 168,
+        "mae": 1094.2998448374765,
+        "rmse": 1401.0185494964985,
+        "wape_pct": 4.220139841579136,
+        "mape_pct": 4.390022885294085
+      },
+      {
+        "model": "holt_winters",
+        "segment": "validation",
+        "issue_at": "2025-12-10T23:00:00+00:00",
+        "samples": 168,
+        "mae": 1435.6653996463463,
+        "rmse": 1655.7227367969365,
+        "wape_pct": 5.536607521975851,
+        "mape_pct": 5.781193281586028
+      },
+      {
+        "model": "eia_published",
+        "segment": "validation",
+        "start_target_at": "2025-12-11T00:00:00+00:00",
+        "samples": 168,
+        "mae": 1958.779761904762,
+        "rmse": 3106.7956361820775,
+        "wape_pct": 7.553984909246587,
+        "mape_pct": 7.052961525614476
+      },
+      {
+        "model": "seasonal_naive",
+        "segment": "validation",
+        "issue_at": "2025-12-17T23:00:00+00:00",
+        "samples": 168,
+        "mae": 1362.9345238095239,
+        "rmse": 1731.0856437370107,
+        "wape_pct": 5.534779555642576,
+        "mape_pct": 5.492793691386125
+      },
+      {
+        "model": "gradient_boosting",
+        "segment": "validation",
+        "issue_at": "2025-12-17T23:00:00+00:00",
+        "samples": 168,
+        "mae": 1310.9012474390295,
+        "rmse": 1696.7566450804454,
+        "wape_pct": 5.323476144335959,
+        "mape_pct": 5.30809955799108
+      },
+      {
+        "model": "holt_winters",
+        "segment": "validation",
+        "issue_at": "2025-12-17T23:00:00+00:00",
+        "samples": 168,
+        "mae": 2119.7915170101287,
+        "rmse": 2371.420094538525,
+        "wape_pct": 8.60832163659529,
+        "mape_pct": 8.934119942814602
+      },
+      {
+        "model": "eia_published",
+        "segment": "validation",
+        "start_target_at": "2025-12-18T00:00:00+00:00",
+        "samples": 168,
+        "mae": 1418.1666666666667,
+        "rmse": 2254.111558168022,
+        "wape_pct": 5.759073334807837,
+        "mape_pct": 5.4992654281912925
+      },
+      {
+        "model": "seasonal_naive",
+        "segment": "test",
+        "issue_at": "2025-12-24T23:00:00+00:00",
+        "samples": 168,
+        "mae": 1455.779761904762,
+        "rmse": 2101.0633489803613,
+        "wape_pct": 6.245381164087099,
+        "mape_pct": 6.401808327156913
+      },
+      {
+        "model": "gradient_boosting",
+        "segment": "test",
+        "issue_at": "2025-12-24T23:00:00+00:00",
+        "samples": 168,
+        "mae": 1329.5356566375922,
+        "rmse": 1615.7214972588795,
+        "wape_pct": 5.70378649589292,
+        "mape_pct": 5.78269165252547
+      },
+      {
+        "model": "holt_winters",
+        "segment": "test",
+        "issue_at": "2025-12-24T23:00:00+00:00",
+        "samples": 168,
+        "mae": 1120.5937517271113,
+        "rmse": 1389.0746877799997,
+        "wape_pct": 4.807413382689987,
+        "mape_pct": 4.731982613123803
+      },
+      {
+        "model": "eia_published",
+        "segment": "test",
+        "start_target_at": "2025-12-25T00:00:00+00:00",
+        "samples": 168,
+        "mae": 1486.327380952381,
+        "rmse": 2559.04930380126,
+        "wape_pct": 6.37643225409407,
+        "mape_pct": 6.127924675961486
+      }
+    ]
+  },
+  "ERCO": {
+    "status": "trained",
+    "selected_model": "gradient_boosting",
+    "windows": [
+      {
+        "model": "seasonal_naive",
+        "segment": "validation",
+        "issue_at": "2025-11-13T06:00:00+00:00",
+        "samples": 168,
+        "mae": 3806.464285714286,
+        "rmse": 5592.419385501532,
+        "wape_pct": 7.247386775377204,
+        "mape_pct": 6.7192541638163235
+      },
+      {
+        "model": "gradient_boosting",
+        "segment": "validation",
+        "issue_at": "2025-11-13T06:00:00+00:00",
+        "samples": 168,
+        "mae": 2710.18990027471,
+        "rmse": 3428.182364951178,
+        "wape_pct": 5.160115258595156,
+        "mape_pct": 4.946228370001695
+      },
+      {
+        "model": "holt_winters",
+        "segment": "validation",
+        "issue_at": "2025-11-13T06:00:00+00:00",
+        "samples": 168,
+        "mae": 6191.674031205132,
+        "rmse": 7368.417898035477,
+        "wape_pct": 11.78875016892008,
+        "mape_pct": 11.556016615589293
+      },
+      {
+        "model": "eia_published",
+        "segment": "validation",
+        "start_target_at": "2025-11-13T07:00:00+00:00",
+        "samples": 168,
+        "mae": 760.7440476190476,
+        "rmse": 1050.9156580040546,
+        "wape_pct": 1.4484324392200667,
+        "mape_pct": 1.429069626603469
+      },
+      {
+        "model": "seasonal_naive",
+        "segment": "validation",
+        "issue_at": "2025-11-20T06:00:00+00:00",
+        "samples": 168,
+        "mae": 4129.773809523809,
+        "rmse": 5135.905141165247,
+        "wape_pct": 8.343066682652086,
+        "mape_pct": 8.292546351741448
+      },
+      {
+        "model": "gradient_boosting",
+        "segment": "validation",
+        "issue_at": "2025-11-20T06:00:00+00:00",
+        "samples": 168,
+        "mae": 5766.468473989294,
+        "rmse": 6999.737856205553,
+        "wape_pct": 11.649555937169135,
+        "mape_pct": 11.480158623247736
+      },
+      {
+        "model": "holt_winters",
+        "segment": "validation",
+        "issue_at": "2025-11-20T06:00:00+00:00",
+        "samples": 168,
+        "mae": 3460.1346701180337,
+        "rmse": 4162.55585386805,
+        "wape_pct": 6.990245862177092,
+        "mape_pct": 7.029170225368868
+      },
+      {
+        "model": "eia_published",
+        "segment": "validation",
+        "start_target_at": "2025-11-20T07:00:00+00:00",
+        "samples": 168,
+        "mae": 1003.3511904761905,
+        "rmse": 1341.0199054841662,
+        "wape_pct": 2.026993795388142,
+        "mape_pct": 2.012959555916327
+      },
+      {
+        "model": "seasonal_naive",
+        "segment": "validation",
+        "issue_at": "2025-11-27T06:00:00+00:00",
+        "samples": 168,
+        "mae": 4836.172619047619,
+        "rmse": 5746.80364627238,
+        "wape_pct": 9.67158532781948,
+        "mape_pct": 9.658760165560262
+      },
+      {
+        "model": "gradient_boosting",
+        "segment": "validation",
+        "issue_at": "2025-11-27T06:00:00+00:00",
+        "samples": 168,
+        "mae": 3938.7201691528226,
+        "rmse": 4968.847564070398,
+        "wape_pct": 7.876821445192094,
+        "mape_pct": 7.674046968361975
+      },
+      {
+        "model": "holt_winters",
+        "segment": "validation",
+        "issue_at": "2025-11-27T06:00:00+00:00",
+        "samples": 168,
+        "mae": 5497.093162264685,
+        "rmse": 6865.07718639688,
+        "wape_pct": 10.993322563470812,
+        "mape_pct": 10.58674422047236
+      },
+      {
+        "model": "eia_published",
+        "segment": "validation",
+        "start_target_at": "2025-11-27T07:00:00+00:00",
+        "samples": 168,
+        "mae": 2251.035714285714,
+        "rmse": 3012.89228427879,
+        "wape_pct": 4.501717722178972,
+        "mape_pct": 4.373304630131863
+      },
+      {
+        "model": "seasonal_naive",
+        "segment": "test",
+        "issue_at": "2025-12-24T23:00:00+00:00",
+        "samples": 168,
+        "mae": 3801.779761904762,
+        "rmse": 4861.417710988667,
+        "wape_pct": 7.503526792343594,
+        "mape_pct": 7.356199417038741
+      },
+      {
+        "model": "gradient_boosting",
+        "segment": "test",
+        "issue_at": "2025-12-24T23:00:00+00:00",
+        "samples": 168,
+        "mae": 4701.745081798755,
+        "rmse": 5704.672850299653,
+        "wape_pct": 9.279777473056702,
+        "mape_pct": 9.233082260673783
+      },
+      {
+        "model": "holt_winters",
+        "segment": "test",
+        "issue_at": "2025-12-24T23:00:00+00:00",
+        "samples": 168,
+        "mae": 4243.680580639394,
+        "rmse": 5211.8273144602645,
+        "wape_pct": 8.37570110032418,
+        "mape_pct": 8.075819797388409
+      },
+      {
+        "model": "eia_published",
+        "segment": "test",
+        "start_target_at": "2025-12-25T00:00:00+00:00",
+        "samples": 168,
+        "mae": 982.702380952381,
+        "rmse": 1557.1021428709594,
+        "wape_pct": 1.9395478186989072,
+        "mape_pct": 1.8680287610717299
+      }
+    ]
+  },
+  "MISO": {
+    "status": "trained",
+    "selected_model": "holt_winters",
+    "windows": [
+      {
+        "model": "seasonal_naive",
+        "segment": "validation",
+        "issue_at": "2025-12-03T23:00:00+00:00",
+        "samples": 168,
+        "mae": 6429.738095238095,
+        "rmse": 8566.88610498087,
+        "wape_pct": 8.017977199822806,
+        "mape_pct": 7.8405913876349915
+      },
+      {
+        "model": "gradient_boosting",
+        "segment": "validation",
+        "issue_at": "2025-12-03T23:00:00+00:00",
+        "samples": 168,
+        "mae": 6690.41918873821,
+        "rmse": 9192.278263892133,
+        "wape_pct": 8.34305032615384,
+        "mape_pct": 8.3904597058028
+      },
+      {
+        "model": "holt_winters",
+        "segment": "validation",
+        "issue_at": "2025-12-03T23:00:00+00:00",
+        "samples": 168,
+        "mae": 6047.329023268532,
+        "rmse": 7563.681025296378,
+        "wape_pct": 7.541107508609695,
+        "mape_pct": 7.589976706996049
+      },
+      {
+        "model": "eia_published",
+        "segment": "validation",
+        "start_target_at": "2025-12-04T00:00:00+00:00",
+        "samples": 168,
+        "mae": 2021.0833333333333,
+        "rmse": 2169.514544118766,
+        "wape_pct": 2.520320399614732,
+        "mape_pct": 2.522521598974431
+      },
+      {
+        "model": "seasonal_naive",
+        "segment": "validation",
+        "issue_at": "2025-12-10T23:00:00+00:00",
+        "samples": 168,
+        "mae": 4841.613095238095,
+        "rmse": 6092.392810769368,
+        "wape_pct": 5.892139904158583,
+        "mape_pct": 5.753003739794462
+      },
+      {
+        "model": "gradient_boosting",
+        "segment": "validation",
+        "issue_at": "2025-12-10T23:00:00+00:00",
+        "samples": 168,
+        "mae": 6839.330159989654,
+        "rmse": 8500.290564258039,
+        "wape_pct": 8.323318976690887,
+        "mape_pct": 8.119323973689504
+      },
+      {
+        "model": "holt_winters",
+        "segment": "validation",
+        "issue_at": "2025-12-10T23:00:00+00:00",
+        "samples": 168,
+        "mae": 5974.101383977234,
+        "rmse": 7535.064233552937,
+        "wape_pct": 7.270354004668818,
+        "mape_pct": 7.165031279827596
+      },
+      {
+        "model": "eia_published",
+        "segment": "validation",
+        "start_target_at": "2025-12-11T00:00:00+00:00",
+        "samples": 168,
+        "mae": 2396.4464285714284,
+        "rmse": 2912.3260473292444,
+        "wape_pct": 2.916424206604152,
+        "mape_pct": 3.0032658114078927
+      },
+      {
+        "model": "seasonal_naive",
+        "segment": "validation",
+        "issue_at": "2025-12-17T23:00:00+00:00",
+        "samples": 168,
+        "mae": 8225.732142857143,
+        "rmse": 9731.17109351133,
+        "wape_pct": 11.06645399526054,
+        "mape_pct": 11.303824312488569
+      },
+      {
+        "model": "gradient_boosting",
+        "segment": "validation",
+        "issue_at": "2025-12-17T23:00:00+00:00",
+        "samples": 168,
+        "mae": 6570.352194306772,
+        "rmse": 8280.301512780012,
+        "wape_pct": 8.839395573328213,
+        "mape_pct": 9.098448671100797
+      },
+      {
+        "model": "holt_winters",
+        "segment": "validation",
+        "issue_at": "2025-12-17T23:00:00+00:00",
+        "samples": 168,
+        "mae": 5036.561974970884,
+        "rmse": 6276.708221813951,
+        "wape_pct": 6.775917380034465,
+        "mape_pct": 6.806642913484143
+      },
+      {
+        "model": "eia_published",
+        "segment": "validation",
+        "start_target_at": "2025-12-18T00:00:00+00:00",
+        "samples": 168,
+        "mae": 2938.815476190476,
+        "rmse": 3562.017577193871,
+        "wape_pct": 3.953722988179536,
+        "mape_pct": 4.034214645814094
+      },
+      {
+        "model": "seasonal_naive",
+        "segment": "test",
+        "issue_at": "2025-12-24T23:00:00+00:00",
+        "samples": 168,
+        "mae": 9854.357142857143,
+        "rmse": 10816.466710309707,
+        "wape_pct": 13.756639080796734,
+        "mape_pct": 14.1169234899577
+      },
+      {
+        "model": "gradient_boosting",
+        "segment": "test",
+        "issue_at": "2025-12-24T23:00:00+00:00",
+        "samples": 168,
+        "mae": 5318.896557754223,
+        "rmse": 7048.032999550047,
+        "wape_pct": 7.425156120524189,
+        "mape_pct": 6.986322433956138
+      },
+      {
+        "model": "holt_winters",
+        "segment": "test",
+        "issue_at": "2025-12-24T23:00:00+00:00",
+        "samples": 168,
+        "mae": 11205.612680556042,
+        "rmse": 14023.662450187281,
+        "wape_pct": 15.642985847873833,
+        "mape_pct": 14.916065229540884
+      },
+      {
+        "model": "eia_published",
+        "segment": "test",
+        "start_target_at": "2025-12-25T00:00:00+00:00",
+        "samples": 168,
+        "mae": 2159.5833333333335,
+        "rmse": 2559.453780548089,
+        "wape_pct": 3.0147688023571053,
+        "mape_pct": 3.0502649152290404
+      }
+    ]
+  },
+  "NYIS": {
+    "status": "trained",
+    "selected_model": "holt_winters",
+    "windows": [
+      {
+        "model": "seasonal_naive",
+        "segment": "validation",
+        "issue_at": "2025-12-03T23:00:00+00:00",
+        "samples": 168,
+        "mae": 1905.8392857142858,
+        "rmse": 2185.798188360054,
+        "wape_pct": 10.100079366982074,
+        "mape_pct": 9.99198583442379
+      },
+      {
+        "model": "gradient_boosting",
+        "segment": "validation",
+        "issue_at": "2025-12-03T23:00:00+00:00",
+        "samples": 168,
+        "mae": 1587.1301296668694,
+        "rmse": 1883.4703987028477,
+        "wape_pct": 8.411066135283294,
+        "mape_pct": 8.242167473786791
+      },
+      {
+        "model": "holt_winters",
+        "segment": "validation",
+        "issue_at": "2025-12-03T23:00:00+00:00",
+        "samples": 168,
+        "mae": 1055.2273547718055,
+        "rmse": 1257.7909114774773,
+        "wape_pct": 5.592223915885615,
+        "mape_pct": 5.461304866228919
+      },
+      {
+        "model": "eia_published",
+        "segment": "validation",
+        "start_target_at": "2025-12-04T00:00:00+00:00",
+        "samples": 168,
+        "mae": 576.1488095238095,
+        "rmse": 686.4282685446038,
+        "wape_pct": 3.053326031739222,
+        "mape_pct": 2.9653535903972896
+      },
+      {
+        "model": "seasonal_naive",
+        "segment": "validation",
+        "issue_at": "2025-12-10T23:00:00+00:00",
+        "samples": 168,
+        "mae": 775.0059523809524,
+        "rmse": 1060.8152946133998,
+        "wape_pct": 3.972646918918655,
+        "mape_pct": 3.940136684873326
+      },
+      {
+        "model": "gradient_boosting",
+        "segment": "validation",
+        "issue_at": "2025-12-10T23:00:00+00:00",
+        "samples": 168,
+        "mae": 1696.355002857816,
+        "rmse": 1878.4411123031257,
+        "wape_pct": 8.69544221536869,
+        "mape_pct": 8.605385350261766
+      },
+      {
+        "model": "holt_winters",
+        "segment": "validation",
+        "issue_at": "2025-12-10T23:00:00+00:00",
+        "samples": 168,
+        "mae": 850.4478863230028,
+        "rmse": 1062.855788267682,
+        "wape_pct": 4.359359002240606,
+        "mape_pct": 4.273317487662899
+      },
+      {
+        "model": "eia_published",
+        "segment": "validation",
+        "start_target_at": "2025-12-11T00:00:00+00:00",
+        "samples": 168,
+        "mae": 703.6011904761905,
+        "rmse": 776.3579999250469,
+        "wape_pct": 3.606629204466783,
+        "mape_pct": 3.586083836576427
+      },
+      {
+        "model": "seasonal_naive",
+        "segment": "validation",
+        "issue_at": "2025-12-17T23:00:00+00:00",
+        "samples": 168,
+        "mae": 1468.9761904761904,
+        "rmse": 1715.5860896359532,
+        "wape_pct": 8.139910357682018,
+        "mape_pct": 8.248427435497254
+      },
+      {
+        "model": "gradient_boosting",
+        "segment": "validation",
+        "issue_at": "2025-12-17T23:00:00+00:00",
+        "samples": 168,
+        "mae": 735.284076424467,
+        "rmse": 968.2169141737218,
+        "wape_pct": 4.0743658803523575,
+        "mape_pct": 4.177458048964913
+      },
+      {
+        "model": "holt_winters",
+        "segment": "validation",
+        "issue_at": "2025-12-17T23:00:00+00:00",
+        "samples": 168,
+        "mae": 857.0090168915856,
+        "rmse": 1073.2379246444837,
+        "wape_pct": 4.7488697355682365,
+        "mape_pct": 4.874901287148692
+      },
+      {
+        "model": "eia_published",
+        "segment": "validation",
+        "start_target_at": "2025-12-18T00:00:00+00:00",
+        "samples": 168,
+        "mae": 431.07738095238096,
+        "rmse": 500.9693995502263,
+        "wape_pct": 2.3886917030556165,
+        "mape_pct": 2.3959088123670065
+      },
+      {
+        "model": "seasonal_naive",
+        "segment": "test",
+        "issue_at": "2025-12-24T23:00:00+00:00",
+        "samples": 168,
+        "mae": 1233.267857142857,
+        "rmse": 1419.980266881668,
+        "wape_pct": 6.599153403426518,
+        "mape_pct": 6.6236250659079285
+      },
+      {
+        "model": "gradient_boosting",
+        "segment": "test",
+        "issue_at": "2025-12-24T23:00:00+00:00",
+        "samples": 168,
+        "mae": 1938.1782787961722,
+        "rmse": 2094.974914800369,
+        "wape_pct": 10.371093117270409,
+        "mape_pct": 10.243266626212403
+      },
+      {
+        "model": "holt_winters",
+        "segment": "test",
+        "issue_at": "2025-12-24T23:00:00+00:00",
+        "samples": 168,
+        "mae": 1792.9458100379918,
+        "rmse": 1962.4794798319192,
+        "wape_pct": 9.593961584211598,
+        "mape_pct": 9.46245697737909
+      },
+      {
+        "model": "eia_published",
+        "segment": "test",
+        "start_target_at": "2025-12-25T00:00:00+00:00",
+        "samples": 168,
+        "mae": 764.4702380952381,
+        "rmse": 936.1333753416611,
+        "wape_pct": 4.090641253905715,
+        "mape_pct": 4.003969364689279
+      }
+    ]
+  },
+  "PJM": {
+    "status": "trained",
+    "selected_model": "holt_winters",
+    "windows": [
+      {
+        "model": "seasonal_naive",
+        "segment": "validation",
+        "issue_at": "2025-12-03T23:00:00+00:00",
+        "samples": 168,
+        "mae": 10334.619047619048,
+        "rmse": 12388.293540966119,
+        "wape_pct": 9.452466487389769,
+        "mape_pct": 9.309075602012607
+      },
+      {
+        "model": "gradient_boosting",
+        "segment": "validation",
+        "issue_at": "2025-12-03T23:00:00+00:00",
+        "samples": 168,
+        "mae": 5976.283786540692,
+        "rmse": 7231.508779834829,
+        "wape_pct": 5.4661542869760025,
+        "mape_pct": 5.601209221878461
+      },
+      {
+        "model": "holt_winters",
+        "segment": "validation",
+        "issue_at": "2025-12-03T23:00:00+00:00",
+        "samples": 168,
+        "mae": 5765.540129259891,
+        "rmse": 7325.06650663356,
+        "wape_pct": 5.273399493722578,
+        "mape_pct": 5.481160099380789
+      },
+      {
+        "model": "eia_published",
+        "segment": "validation",
+        "start_target_at": "2025-12-04T00:00:00+00:00",
+        "samples": 168,
+        "mae": 3666.5773809523807,
+        "rmse": 4283.1431361793175,
+        "wape_pct": 3.3536020686566568,
+        "mape_pct": 3.3482957989357125
+      },
+      {
+        "model": "seasonal_naive",
+        "segment": "validation",
+        "issue_at": "2025-12-10T23:00:00+00:00",
+        "samples": 168,
+        "mae": 6063.005952380952,
+        "rmse": 8859.774846985996,
+        "wape_pct": 5.355028193697576,
+        "mape_pct": 5.158428744421338
+      },
+      {
+        "model": "gradient_boosting",
+        "segment": "validation",
+        "issue_at": "2025-12-10T23:00:00+00:00",
+        "samples": 168,
+        "mae": 4869.620471988129,
+        "rmse": 6408.615065689263,
+        "wape_pct": 4.300994444820373,
+        "mape_pct": 4.177530872585129
+      },
+      {
+        "model": "holt_winters",
+        "segment": "validation",
+        "issue_at": "2025-12-10T23:00:00+00:00",
+        "samples": 168,
+        "mae": 8054.137020945081,
+        "rmse": 10927.940849078566,
+        "wape_pct": 7.113654705571753,
+        "mape_pct": 6.732035313016549
+      },
+      {
+        "model": "eia_published",
+        "segment": "validation",
+        "start_target_at": "2025-12-11T00:00:00+00:00",
+        "samples": 168,
+        "mae": 3896.464285714286,
+        "rmse": 4799.448940342254,
+        "wape_pct": 3.4414737952783474,
+        "mape_pct": 3.417209214975206
+      },
+      {
+        "model": "seasonal_naive",
+        "segment": "validation",
+        "issue_at": "2025-12-17T23:00:00+00:00",
+        "samples": 168,
+        "mae": 12864.095238095239,
+        "rmse": 14671.571234468898,
+        "wape_pct": 12.818371040396556,
+        "mape_pct": 12.955308916866699
+      },
+      {
+        "model": "gradient_boosting",
+        "segment": "validation",
+        "issue_at": "2025-12-17T23:00:00+00:00",
+        "samples": 168,
+        "mae": 14929.844611089327,
+        "rmse": 18319.20560063175,
+        "wape_pct": 14.876777904572226,
+        "mape_pct": 15.248419274907107
+      },
+      {
+        "model": "holt_winters",
+        "segment": "validation",
+        "issue_at": "2025-12-17T23:00:00+00:00",
+        "samples": 168,
+        "mae": 5868.662459648355,
+        "rmse": 7482.475376539294,
+        "wape_pct": 5.847802859531502,
+        "mape_pct": 6.096193901489481
+      },
+      {
+        "model": "eia_published",
+        "segment": "validation",
+        "start_target_at": "2025-12-18T00:00:00+00:00",
+        "samples": 168,
+        "mae": 3130.1428571428573,
+        "rmse": 3920.912692886453,
+        "wape_pct": 3.119017063359764,
+        "mape_pct": 3.1602630343060447
+      },
+      {
+        "model": "seasonal_naive",
+        "segment": "test",
+        "issue_at": "2025-12-24T23:00:00+00:00",
+        "samples": 168,
+        "mae": 11069.392857142857,
+        "rmse": 12827.717337209038,
+        "wape_pct": 11.287316677109354,
+        "mape_pct": 11.405834307020278
+      },
+      {
+        "model": "gradient_boosting",
+        "segment": "test",
+        "issue_at": "2025-12-24T23:00:00+00:00",
+        "samples": 168,
+        "mae": 8177.690687572507,
+        "rmse": 10075.359300720505,
+        "wape_pct": 8.338685388559227,
+        "mape_pct": 7.884028272192485
+      },
+      {
+        "model": "holt_winters",
+        "segment": "test",
+        "issue_at": "2025-12-24T23:00:00+00:00",
+        "samples": 168,
+        "mae": 13571.074526920109,
+        "rmse": 16494.76065806231,
+        "wape_pct": 13.838249108229512,
+        "mape_pct": 13.080883225133668
+      },
+      {
+        "model": "eia_published",
+        "segment": "test",
+        "start_target_at": "2025-12-25T00:00:00+00:00",
+        "samples": 168,
+        "mae": 3160.9583333333335,
+        "rmse": 4047.6005509731435,
+        "wape_pct": 3.223188315017508,
+        "mape_pct": 3.286167694975802
+      }
+    ]
+  }
+}

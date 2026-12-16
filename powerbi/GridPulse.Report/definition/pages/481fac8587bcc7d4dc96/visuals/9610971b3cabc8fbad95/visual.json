@@ -1,0 +1,78 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.5.0/schema.json",
+  "name": "9610971b3cabc8fbad95",
+  "position": {
+    "x": 24,
+    "y": 778,
+    "width": 1392,
+    "height": 252,
+    "z": 10,
+    "tabOrder": 10
+  },
+  "visual": {
+    "visualType": "lineChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "forecasts"
+                    }
+                  },
+                  "Property": "target_at"
+                }
+              },
+              "queryRef": "forecasts.target_at",
+              "nativeQueryRef": "target_at"
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "forecasts"
+                    }
+                  },
+                  "Property": "Future forecast load (MW)"
+                }
+              },
+              "queryRef": "forecasts.Future forecast load (MW)",
+              "nativeQueryRef": "Future forecast load (MW)"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Latest forecast after each region’s last observation'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

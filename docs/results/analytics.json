@@ -1,0 +1,229 @@
+{
+  "01_total_consumption": {
+    "rows": 1,
+    "columns": [
+      "consumption_mwh",
+      "observed_region_hours"
+    ]
+  },
+  "02_average_hourly_demand": {
+    "rows": 5,
+    "columns": [
+      "region",
+      "average_mw"
+    ]
+  },
+  "03_peak_demand": {
+    "rows": 5,
+    "columns": [
+      "region",
+      "observed_at",
+      "peak_mw"
+    ]
+  },
+  "04_minimum_demand": {
+    "rows": 5,
+    "columns": [
+      "region",
+      "observed_at",
+      "minimum_mw"
+    ]
+  },
+  "05_daily_demand": {
+    "rows": 3653,
+    "columns": [
+      "region",
+      "date_utc",
+      "consumption_mwh",
+      "observed_hours"
+    ]
+  },
+  "06_weekly_demand": {
+    "rows": 525,
+    "columns": [
+      "region",
+      "week_start",
+      "consumption_mwh",
+      "observed_hours"
+    ]
+  },
+  "07_monthly_demand": {
+    "rows": 120,
+    "columns": [
+      "region",
+      "month_start",
+      "consumption_mwh",
+      "observed_hours"
+    ]
+  },
+  "08_year_over_year": {
+    "rows": 60,
+    "columns": [
+      "region",
+      "month_start",
+      "mean_mw",
+      "prior_mean_mw",
+      "change_pct"
+    ]
+  },
+  "09_regional_demand": {
+    "rows": 5,
+    "columns": [
+      "region",
+      "consumption_mwh",
+      "observed_hours"
+    ]
+  },
+  "10_hourly_patterns": {
+    "rows": 120,
+    "columns": [
+      "region",
+      "local_hour",
+      "average_mw",
+      "samples"
+    ]
+  },
+  "11_weekday_weekend": {
+    "rows": 10,
+    "columns": [
+      "region",
+      "weekend",
+      "average_mw",
+      "samples"
+    ]
+  },
+  "12_seasonal_demand": {
+    "rows": 20,
+    "columns": [
+      "region",
+      "season",
+      "average_mw"
+    ]
+  },
+  "13_volatility": {
+    "rows": 5,
+    "columns": [
+      "region",
+      "stddev_mw",
+      "samples"
+    ]
+  },
+  "23_forecast_actual": {
+    "rows": 2520,
+    "columns": [
+      "region",
+      "model",
+      "issue_at",
+      "target_at",
+      "prediction_mwh",
+      "actual_mwh",
+      "absolute_error_mwh"
+    ]
+  },
+  "24_error_by_model": {
+    "rows": 3,
+    "columns": [
+      "model",
+      "samples",
+      "mae",
+      "rmse",
+      "wape_pct"
+    ]
+  },
+  "25_error_by_region": {
+    "rows": 15,
+    "columns": [
+      "region",
+      "model",
+      "samples",
+      "mae",
+      "wape_pct"
+    ]
+  },
+  "26_best_model": {
+    "rows": 5,
+    "columns": [
+      "region",
+      "model",
+      "mean_wape_pct",
+      "mean_mae",
+      "validation_windows"
+    ]
+  },
+  "14_fuel_mix": {
+    "rows": 42,
+    "columns": [
+      "region",
+      "fuel",
+      "fuel_name",
+      "generation_mwh"
+    ]
+  },
+  "15_renewable_generation": {
+    "rows": 5,
+    "columns": [
+      "region",
+      "renewable_mwh"
+    ]
+  },
+  "16_renewable_share": {
+    "rows": 5,
+    "columns": [
+      "region",
+      "renewable_mwh",
+      "classified_mwh",
+      "renewable_share_pct"
+    ]
+  },
+  "17_solar_trends": {
+    "rows": 3653,
+    "columns": [
+      "region",
+      "date_utc",
+      "solar_mwh"
+    ]
+  },
+  "18_wind_trends": {
+    "rows": 3653,
+    "columns": [
+      "region",
+      "date_utc",
+      "wind_mwh"
+    ]
+  },
+  "19_renewable_comparison": {
+    "rows": 5,
+    "columns": [
+      "region",
+      "renewable_mwh",
+      "nonrenewable_mwh",
+      "unclassified_mwh"
+    ]
+  },
+  "20_temperature_correlation": {
+    "rows": 5,
+    "columns": [
+      "region",
+      "pearson_r",
+      "paired_hours"
+    ]
+  },
+  "21_humidity_relationship": {
+    "rows": 47,
+    "columns": [
+      "region",
+      "lower_humidity_pct",
+      "average_hourly_mwh",
+      "paired_hours"
+    ]
+  },
+  "22_hot_hours": {
+    "rows": 5,
+    "columns": [
+      "region",
+      "hot_hours",
+      "average_hourly_mwh",
+      "peak_hourly_mwh"
+    ]
+  }
+}

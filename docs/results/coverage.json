@@ -1,0 +1,374 @@
+{
+  "layer": "warehouse",
+  "backend": "local",
+  "start": "2024-01-01",
+  "end_exclusive": "2026-01-01",
+  "datasets": {
+    "demand": [
+      {
+        "region": "CISO",
+        "expected": 17544,
+        "observed": 17448,
+        "coverage_pct": 99.4528,
+        "missing_utc_ranges": [
+          {
+            "start": "2024-11-01T08:00:00+00:00",
+            "end_exclusive": "2024-11-03T08:00:00+00:00"
+          },
+          {
+            "start": "2025-03-08T09:00:00+00:00",
+            "end_exclusive": "2025-03-09T09:00:00+00:00"
+          },
+          {
+            "start": "2025-11-01T08:00:00+00:00",
+            "end_exclusive": "2025-11-02T08:00:00+00:00"
+          }
+        ]
+      },
+      {
+        "region": "ERCO",
+        "expected": 17544,
+        "observed": 17496,
+        "coverage_pct": 99.7264,
+        "missing_utc_ranges": [
+          {
+            "start": "2025-12-04T07:00:00+00:00",
+            "end_exclusive": "2025-12-06T07:00:00+00:00"
+          }
+        ]
+      },
+      {
+        "region": "MISO",
+        "expected": 17544,
+        "observed": 17497,
+        "coverage_pct": 99.7321,
+        "missing_utc_ranges": [
+          {
+            "start": "2024-07-01T06:00:00+00:00",
+            "end_exclusive": "2024-07-02T06:00:00+00:00"
+          },
+          {
+            "start": "2025-07-24T07:00:00+00:00",
+            "end_exclusive": "2025-07-25T06:00:00+00:00"
+          }
+        ]
+      },
+      {
+        "region": "NYIS",
+        "expected": 17544,
+        "observed": 17544,
+        "coverage_pct": 100.0,
+        "missing_utc_ranges": []
+      },
+      {
+        "region": "PJM",
+        "expected": 17544,
+        "observed": 17472,
+        "coverage_pct": 99.5896,
+        "missing_utc_ranges": [
+          {
+            "start": "2024-03-10T07:00:00+00:00",
+            "end_exclusive": "2024-03-11T05:00:00+00:00"
+          },
+          {
+            "start": "2024-11-03T05:00:00+00:00",
+            "end_exclusive": "2024-11-04T06:00:00+00:00"
+          },
+          {
+            "start": "2025-11-02T05:00:00+00:00",
+            "end_exclusive": "2025-11-03T06:00:00+00:00"
+          }
+        ]
+      }
+    ],
+    "published_forecast": [
+      {
+        "region": "CISO",
+        "expected": 17544,
+        "observed": 17447,
+        "coverage_pct": 99.4471,
+        "missing_utc_ranges": [
+          {
+            "start": "2024-11-02T08:00:00+00:00",
+            "end_exclusive": "2024-11-04T09:00:00+00:00"
+          },
+          {
+            "start": "2025-03-09T09:00:00+00:00",
+            "end_exclusive": "2025-03-10T08:00:00+00:00"
+          },
+          {
+            "start": "2025-11-02T08:00:00+00:00",
+            "end_exclusive": "2025-11-03T09:00:00+00:00"
+          }
+        ]
+      },
+      {
+        "region": "ERCO",
+        "expected": 17544,
+        "observed": 17496,
+        "coverage_pct": 99.7264,
+        "missing_utc_ranges": [
+          {
+            "start": "2025-12-05T07:00:00+00:00",
+            "end_exclusive": "2025-12-07T07:00:00+00:00"
+          }
+        ]
+      },
+      {
+        "region": "MISO",
+        "expected": 17544,
+        "observed": 17520,
+        "coverage_pct": 99.8632,
+        "missing_utc_ranges": [
+          {
+            "start": "2024-07-02T06:00:00+00:00",
+            "end_exclusive": "2024-07-03T06:00:00+00:00"
+          }
+        ]
+      },
+      {
+        "region": "NYIS",
+        "expected": 17544,
+        "observed": 17544,
+        "coverage_pct": 100.0,
+        "missing_utc_ranges": []
+      },
+      {
+        "region": "PJM",
+        "expected": 17544,
+        "observed": 17471,
+        "coverage_pct": 99.5839,
+        "missing_utc_ranges": [
+          {
+            "start": "2024-03-10T06:00:00+00:00",
+            "end_exclusive": "2024-03-11T05:00:00+00:00"
+          },
+          {
+            "start": "2024-11-03T05:00:00+00:00",
+            "end_exclusive": "2024-11-04T06:00:00+00:00"
+          },
+          {
+            "start": "2025-11-02T05:00:00+00:00",
+            "end_exclusive": "2025-11-03T06:00:00+00:00"
+          }
+        ]
+      }
+    ],
+    "net_generation": [
+      {
+        "region": "CISO",
+        "expected": 17544,
+        "observed": 17448,
+        "coverage_pct": 99.4528,
+        "missing_utc_ranges": [
+          {
+            "start": "2024-11-01T08:00:00+00:00",
+            "end_exclusive": "2024-11-03T08:00:00+00:00"
+          },
+          {
+            "start": "2025-03-08T09:00:00+00:00",
+            "end_exclusive": "2025-03-09T09:00:00+00:00"
+          },
+          {
+            "start": "2025-11-01T08:00:00+00:00",
+            "end_exclusive": "2025-11-02T08:00:00+00:00"
+          }
+        ]
+      },
+      {
+        "region": "ERCO",
+        "expected": 17544,
+        "observed": 17496,
+        "coverage_pct": 99.7264,
+        "missing_utc_ranges": [
+          {
+            "start": "2025-12-04T07:00:00+00:00",
+            "end_exclusive": "2025-12-06T07:00:00+00:00"
+          }
+        ]
+      },
+      {
+        "region": "MISO",
+        "expected": 17544,
+        "observed": 17497,
+        "coverage_pct": 99.7321,
+        "missing_utc_ranges": [
+          {
+            "start": "2024-07-01T06:00:00+00:00",
+            "end_exclusive": "2024-07-02T06:00:00+00:00"
+          },
+          {
+            "start": "2025-07-24T07:00:00+00:00",
+            "end_exclusive": "2025-07-25T06:00:00+00:00"
+          }
+        ]
+      },
+      {
+        "region": "NYIS",
+        "expected": 17544,
+        "observed": 17544,
+        "coverage_pct": 100.0,
+        "missing_utc_ranges": []
+      },
+      {
+        "region": "PJM",
+        "expected": 17544,
+        "observed": 17472,
+        "coverage_pct": 99.5896,
+        "missing_utc_ranges": [
+          {
+            "start": "2024-03-10T07:00:00+00:00",
+            "end_exclusive": "2024-03-11T05:00:00+00:00"
+          },
+          {
+            "start": "2024-11-03T05:00:00+00:00",
+            "end_exclusive": "2024-11-04T06:00:00+00:00"
+          },
+          {
+            "start": "2025-11-02T05:00:00+00:00",
+            "end_exclusive": "2025-11-03T06:00:00+00:00"
+          }
+        ]
+      }
+    ],
+    "fuel_generation": [
+      {
+        "region": "CISO",
+        "expected": 17544,
+        "observed": 17448,
+        "coverage_pct": 99.4528,
+        "missing_utc_ranges": [
+          {
+            "start": "2024-11-01T08:00:00+00:00",
+            "end_exclusive": "2024-11-03T08:00:00+00:00"
+          },
+          {
+            "start": "2025-03-08T09:00:00+00:00",
+            "end_exclusive": "2025-03-09T09:00:00+00:00"
+          },
+          {
+            "start": "2025-11-01T08:00:00+00:00",
+            "end_exclusive": "2025-11-02T08:00:00+00:00"
+          }
+        ]
+      },
+      {
+        "region": "ERCO",
+        "expected": 17544,
+        "observed": 17496,
+        "coverage_pct": 99.7264,
+        "missing_utc_ranges": [
+          {
+            "start": "2025-12-04T07:00:00+00:00",
+            "end_exclusive": "2025-12-06T07:00:00+00:00"
+          }
+        ]
+      },
+      {
+        "region": "MISO",
+        "expected": 17544,
+        "observed": 17497,
+        "coverage_pct": 99.7321,
+        "missing_utc_ranges": [
+          {
+            "start": "2024-07-01T06:00:00+00:00",
+            "end_exclusive": "2024-07-02T06:00:00+00:00"
+          },
+          {
+            "start": "2025-07-24T07:00:00+00:00",
+            "end_exclusive": "2025-07-25T06:00:00+00:00"
+          }
+        ]
+      },
+      {
+        "region": "NYIS",
+        "expected": 17544,
+        "observed": 17516,
+        "coverage_pct": 99.8404,
+        "missing_utc_ranges": [
+          {
+            "start": "2024-01-18T00:00:00+00:00",
+            "end_exclusive": "2024-01-18T06:00:00+00:00"
+          },
+          {
+            "start": "2024-10-09T21:00:00+00:00",
+            "end_exclusive": "2024-10-10T05:00:00+00:00"
+          },
+          {
+            "start": "2025-01-15T23:00:00+00:00",
+            "end_exclusive": "2025-01-16T06:00:00+00:00"
+          },
+          {
+            "start": "2025-01-16T23:00:00+00:00",
+            "end_exclusive": "2025-01-17T06:00:00+00:00"
+          }
+        ]
+      },
+      {
+        "region": "PJM",
+        "expected": 17544,
+        "observed": 17469,
+        "coverage_pct": 99.5725,
+        "missing_utc_ranges": [
+          {
+            "start": "2024-03-10T07:00:00+00:00",
+            "end_exclusive": "2024-03-11T05:00:00+00:00"
+          },
+          {
+            "start": "2024-11-03T05:00:00+00:00",
+            "end_exclusive": "2024-11-04T06:00:00+00:00"
+          },
+          {
+            "start": "2025-07-01T21:00:00+00:00",
+            "end_exclusive": "2025-07-01T22:00:00+00:00"
+          },
+          {
+            "start": "2025-07-02T02:00:00+00:00",
+            "end_exclusive": "2025-07-02T04:00:00+00:00"
+          },
+          {
+            "start": "2025-11-02T05:00:00+00:00",
+            "end_exclusive": "2025-11-03T06:00:00+00:00"
+          }
+        ]
+      }
+    ],
+    "weather": [
+      {
+        "region": "CISO",
+        "expected": 17544,
+        "observed": 17544,
+        "coverage_pct": 100.0,
+        "missing_utc_ranges": []
+      },
+      {
+        "region": "ERCO",
+        "expected": 17544,
+        "observed": 17544,
+        "coverage_pct": 100.0,
+        "missing_utc_ranges": []
+      },
+      {
+        "region": "MISO",
+        "expected": 17544,
+        "observed": 17544,
+        "coverage_pct": 100.0,
+        "missing_utc_ranges": []
+      },
+      {
+        "region": "NYIS",
+        "expected": 17544,
+        "observed": 17544,
+        "coverage_pct": 100.0,
+        "missing_utc_ranges": []
+      },
+      {
+        "region": "PJM",
+        "expected": 17544,
+        "observed": 17544,
+        "coverage_pct": 100.0,
+        "missing_utc_ranges": []
+      }
+    ]
+  }
+}

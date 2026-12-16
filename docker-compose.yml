@@ -1,0 +1,144 @@
+name: gridpulse
+x-worker-env: &worker-env
+  GRIDPULSE_HOME: /workspace
+  POSTGRES_HOST: postgres
+  POSTGRES_PORT: '5432'
+  POSTGRES_DB: ${POSTGRES_DB:-gridpulse}
+  POSTGRES_USER: ${POSTGRES_USER:-gridpulse}
+  POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Run the project setup to generate .env}
+  EIA_API_KEY: ${EIA_API_KEY:-}
+  STORAGE_BACKEND: ${STORAGE_BACKEND:-local}
+  MINIO_ENDPOINT: http://object-store:8333
+  MINIO_BUCKET: ${MINIO_BUCKET:-gridpulse}
+  MINIO_ACCESS_KEY: ${MINIO_ACCESS_KEY:?Run the project setup to generate .env}
+  MINIO_SECRET_KEY: ${MINIO_SECRET_KEY:?Run the project setup to generate .env}
+  SPARK_LOCAL_IP: 127.0.0.1
+x-airflow-env: &airflow-env
+  <<: *worker-env
+  AIRFLOW__CORE__EXECUTOR: LocalExecutor
+  AIRFLOW__CORE__PARALLELISM: '2'
+  AIRFLOW__CORE__LOAD_EXAMPLES: 'false'
+  AIRFLOW__CORE__DAGS_FOLDER: /workspace/airflow/dags
+  AIRFLOW__DATABASE__SQL_ALCHEMY_CONN: postgresql+psycopg2://${POSTGRES_USER:-gridpulse}:${POSTGRES_PASSWORD}@postgres:5432/${POSTGRES_DB:-gridpulse}
+  AIRFLOW__API_AUTH__JWT_SECRET: ${AIRFLOW_JWT_SECRET:?Run setup to generate .env}
+  AIRFLOW__CORE__EXECUTION_API_SERVER_URL: http://airflow-api:8080/execution/
+  AIRFLOW__CORE__SIMPLE_AUTH_MANAGER_USERS: gridpulse:admin
+  AIRFLOW__SCHEDULER__ENABLE_HEALTH_CHECK: 'true'
+  GRIDPULSE_SCHEDULE: ${GRIDPULSE_SCHEDULE:-0 10 * * *}
+x-airflow: &airflow
+  build:
+    context: .
+    dockerfile: airflow/Dockerfile
+  image: gridpulse-airflow:local
+  user: '${AIRFLOW_UID:-50000}:0'
+  environment: *airflow-env
+  volumes:
+    - .:/workspace
+    - airflow-home:/opt/airflow
+  networks: [gridpulse]
+
+services:
+  postgres:
+    image: postgres:16.13
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-gridpulse}
+      POSTGRES_USER: ${POSTGRES_USER:-gridpulse}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+    ports:
+      - '127.0.0.1:${POSTGRES_PORT:-5432}:5432'
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+    networks: [gridpulse]
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U "$$POSTGRES_USER" -d "$$POSTGRES_DB"']
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+  object-store:
+    image: chrislusf/seaweedfs:4.22
+    command: ['mini', '-dir=/data', '-master.telemetry=false']
+    environment:
+      AWS_ACCESS_KEY_ID: ${MINIO_ACCESS_KEY}
+      AWS_SECRET_ACCESS_KEY: ${MINIO_SECRET_KEY}
+      S3_BUCKET: ${MINIO_BUCKET:-gridpulse}
+    ports:
+      - '127.0.0.1:${S3_PORT:-8333}:8333'
+    volumes:
+      - s3-data:/data
+    healthcheck:
+      test: ['CMD-SHELL', 'code=$$(wget -S -O /dev/null http://127.0.0.1:8333/ 2>&1); case "$$code" in *"200 OK"*|*"403 Forbidden"*) exit 0;; *) exit 1;; esac']
+      interval: 10s
+      timeout: 5s
+      retries: 12
+    networks: [gridpulse]
+
+  worker:
+    profiles: [cli]
+    build:
+      context: .
+      dockerfile: spark/Dockerfile
+    image: gridpulse-worker:local
+    working_dir: /workspace
+    user: '${AIRFLOW_UID:-50000}:0'
+    environment: *worker-env
+    volumes:
+      - .:/workspace
+    networks: [gridpulse]
+    depends_on:
+      postgres:
+        condition: service_healthy
+      object-store:
+        condition: service_healthy
+    entrypoint: ['python', '-m', 'gridpulse.cli']
+
+  airflow-init:
+    <<: *airflow
+    command: ['airflow', 'db', 'migrate']
+    depends_on:
+      postgres:
+        condition: service_healthy
+  airflow-api:
+    <<: *airflow
+    command: ['airflow', 'api-server']
+    ports:
+      - '127.0.0.1:${AIRFLOW_PORT:-8080}:8080'
+    depends_on:
+      airflow-init:
+        condition: service_completed_successfully
+    healthcheck:
+      test: ['CMD', 'curl', '--fail', 'http://localhost:8080/api/v2/monitor/health']
+      interval: 10s
+      timeout: 5s
+      retries: 15
+  airflow-scheduler:
+    <<: *airflow
+    command: ['airflow', 'scheduler']
+    depends_on:
+      airflow-api:
+        condition: service_healthy
+      object-store:
+        condition: service_healthy
+    healthcheck:
+      test: ['CMD', 'curl', '--fail', 'http://localhost:8974/health']
+      interval: 15s
+      timeout: 5s
+      retries: 12
+  airflow-dag-processor:
+    <<: *airflow
+    command: ['airflow', 'dag-processor']
+    depends_on:
+      airflow-api:
+        condition: service_healthy
+    healthcheck:
+      test: ['CMD-SHELL', 'airflow jobs check --job-type DagProcessorJob --hostname "$$HOSTNAME"']
+      interval: 20s
+      timeout: 10s
+      retries: 10
+
+networks:
+  gridpulse:
+volumes:
+  postgres-data:
+  s3-data:
+  airflow-home:

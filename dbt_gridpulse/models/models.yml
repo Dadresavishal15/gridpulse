@@ -1,0 +1,102 @@
+version: 2
+models:
+  - name: stg_demand
+    description: EIA demand and published forecasts
+    columns:
+      - name: observed_at
+        description: UTC hour ending
+        data_tests: [not_null]
+      - name: value_mwh
+        description: Energy during the preceding hour in MWh
+        data_tests: [not_null]
+  - name: stg_generation
+    description: Fuel generation and renewability
+    columns:
+      - name: fuel
+        description: EIA fuel identifier
+        data_tests: [not_null]
+      - name: value_mwh
+        description: Net fuel energy in MWh
+        data_tests: [not_null]
+  - name: stg_weather
+    description: Hourly weather observations
+    columns:
+      - name: temperature_c
+        description: Air temperature in Celsius
+        data_tests: [not_null]
+      - name: humidity_pct
+        description: Relative humidity percentage
+        data_tests: [not_null]
+  - name: stg_forecasts
+    description: GridPulse forecast targets
+    columns:
+      - name: target_at
+        description: UTC forecast target
+        data_tests: [not_null]
+      - name: issue_at
+        description: Last known demand observation at forecast issue
+        data_tests: [not_null]
+  - name: int_hourly_demand
+    description: Hourly actual load and local calendar attributes
+    columns:
+      - name: demand_mwh
+        description: Observed MWh during one hour
+        data_tests: [not_null]
+  - name: int_hourly_generation
+    description: Fuel-level generation with UTC calendar date
+    columns:
+      - name: date_utc
+        description: UTC hour-ending date
+        data_tests: [not_null]
+  - name: int_weather_demand
+    description: Time-aligned complete weather and demand pairs
+    columns:
+      - name: temperature_c
+        description: Air temperature at UTC interval boundary
+        data_tests: [not_null]
+  - name: mart_daily_demand
+    description: Daily aggregates for observed demand hours
+    columns:
+      - name: consumption_mwh
+        description: Sum of observed hourly energy
+        data_tests: [not_null]
+      - name: observed_hours
+        description: Number of available observations
+        data_tests: [not_null]
+  - name: mart_hourly_demand
+    description: Hourly normalized demand for reporting
+    columns:
+      - name: average_mw
+        description: Equivalent average power over the hour
+        data_tests: [not_null]
+  - name: mart_renewable_share
+    description: Classified fuel share and separately reported net generation
+    columns:
+      - name: date_utc
+        description: UTC date
+        data_tests: [not_null]
+      - name: renewable_share_pct
+        description: Renewable fraction of classified fuel net generation as a percentage
+  - name: mart_weather_demand
+    description: Report-ready weather and demand pairs
+    columns:
+      - name: wind_kmh
+        description: Wind speed in kilometers per hour
+  - name: mart_forecast_performance
+    description: Historical evaluation metrics by issue, model and region
+    columns:
+      - name: segment
+        description: Chronological validation or test segment
+        data_tests: [not_null]
+      - name: mae
+        description: Mean absolute error in MWh
+        data_tests: [not_null]
+  - name: mart_forecast_hourly
+    description: Forecast predictions joined to actual targets when available
+    columns:
+      - name: prediction_mwh
+        description: Predicted MWh during the target hour
+        data_tests: [not_null]
+      - name: target_at
+        description: UTC hour-ending forecast target
+        data_tests: [not_null]

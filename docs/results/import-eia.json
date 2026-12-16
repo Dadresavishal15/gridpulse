@@ -1,0 +1,30 @@
+{
+  "files": [
+    {
+      "filename": "EIA930_BALANCE_2023_Jul_Dec.csv",
+      "sha256": "c719fc1b513eec8982ce209b6e3173fc64b2d0d243f83d3bf0d8d1adf6222de2",
+      "batches": 20
+    },
+    {
+      "filename": "EIA930_BALANCE_2024_Jan_Jun.csv",
+      "sha256": "26768c495c3ba987e29d79df2e40d4e741f9dbcff086f53c12ff774465756a10",
+      "batches": 280
+    },
+    {
+      "filename": "EIA930_BALANCE_2024_Jul_Dec.csv",
+      "sha256": "a602a8e577cfdd2fa3083413eaa4dd8ba7f0d2b26a2986f8f6d22917465ea49f",
+      "batches": 280
+    },
+    {
+      "filename": "EIA930_BALANCE_2025_Jan_Jun.csv",
+      "sha256": "fac4bb991dfa1dab3b4b35300ccab54ac99be13a40ce91954db8ddafb2816242",
+      "batches": 280
+    },
+    {
+      "filename": "EIA930_BALANCE_2025_Jul_Dec.csv",
+      "sha256": "1146158b972439db7c7f4cc7d0491e07644ddbf244d03b8ecb44cb2c833d10f1",
+      "batches": 280
+    }
+  ],
+  "empty_valid_batches": []
+}

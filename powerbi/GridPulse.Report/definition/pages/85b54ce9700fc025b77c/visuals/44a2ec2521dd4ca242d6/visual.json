@@ -1,0 +1,78 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.5.0/schema.json",
+  "name": "44a2ec2521dd4ca242d6",
+  "position": {
+    "x": 24,
+    "y": 778,
+    "width": 1392,
+    "height": 252,
+    "z": 10,
+    "tabOrder": 10
+  },
+  "visual": {
+    "visualType": "clusteredBarChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fuel"
+                    }
+                  },
+                  "Property": "Fuel class"
+                }
+              },
+              "queryRef": "fuel.Fuel class",
+              "nativeQueryRef": "Fuel class"
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "generation"
+                    }
+                  },
+                  "Property": "Fuel generation (MWh)"
+                }
+              },
+              "queryRef": "generation.Fuel generation (MWh)",
+              "nativeQueryRef": "Fuel generation (MWh)"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Generation by renewable classification'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

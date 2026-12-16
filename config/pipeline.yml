@@ -1,0 +1,13 @@
+start: "2024-01-01"
+end: "2026-01-01"
+chunk_days: 14
+publication_delay_days: 7
+lookback_days: 3
+page_size: 5000
+timeout_seconds: 30
+request_retries: 4
+eia_base_url: https://api.eia.gov/v2/electricity/rto
+weather_url: https://archive-api.open-meteo.com/v1/archive
+weather_model: era5
+forecast_backtests: 4
+forecast_horizon_hours: 168

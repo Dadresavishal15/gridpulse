@@ -1,0 +1,8 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.0.0/schema.json",
+  "name": "b0b52a62dac381e3cc30",
+  "displayName": "Demand Analysis",
+  "displayOption": "FitToPage",
+  "width": 1440,
+  "height": 1060
+}

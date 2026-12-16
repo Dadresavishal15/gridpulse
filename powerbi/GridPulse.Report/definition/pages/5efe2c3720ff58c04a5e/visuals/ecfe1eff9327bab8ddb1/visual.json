@@ -1,0 +1,78 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.5.0/schema.json",
+  "name": "ecfe1eff9327bab8ddb1",
+  "position": {
+    "x": 728,
+    "y": 242,
+    "width": 688,
+    "height": 252,
+    "z": 7,
+    "tabOrder": 7
+  },
+  "visual": {
+    "visualType": "lineChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "weather"
+                    }
+                  },
+                  "Property": "Humidity band %"
+                }
+              },
+              "queryRef": "weather.Humidity band %",
+              "nativeQueryRef": "Humidity band %"
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "weather"
+                    }
+                  },
+                  "Property": "Weather paired load (MW)"
+                }
+              },
+              "queryRef": "weather.Weather paired load (MW)",
+              "nativeQueryRef": "Weather paired load (MW)"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Mean load by humidity band'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

@@ -1,0 +1,92 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.5.0/schema.json",
+  "name": "8933000dbb9b13f3516b",
+  "position": {
+    "x": 24,
+    "y": 242,
+    "width": 688,
+    "height": 252,
+    "z": 6,
+    "tabOrder": 6
+  },
+  "visual": {
+    "visualType": "lineChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "forecasts"
+                    }
+                  },
+                  "Property": "target_at"
+                }
+              },
+              "queryRef": "forecasts.target_at",
+              "nativeQueryRef": "target_at"
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "forecasts"
+                    }
+                  },
+                  "Property": "Test actual load (MW)"
+                }
+              },
+              "queryRef": "forecasts.Test actual load (MW)",
+              "nativeQueryRef": "Test actual load (MW)"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "forecasts"
+                    }
+                  },
+                  "Property": "Test forecast load (MW)"
+                }
+              },
+              "queryRef": "forecasts.Test forecast load (MW)",
+              "nativeQueryRef": "Test forecast load (MW)"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Holdout actual and model forecasts'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

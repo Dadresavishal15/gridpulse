@@ -1,0 +1,14 @@
+{
+  "name": "GridPulse",
+  "foreground": "#132442",
+  "background": "#F3F6F8",
+  "tableAccent": "#087975",
+  "dataColors": [
+    "#087975",
+    "#1D3D70",
+    "#23844B",
+    "#B35221",
+    "#59658E",
+    "#666666"
+  ]
+}

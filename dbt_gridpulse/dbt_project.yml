@@ -1,0 +1,14 @@
+name: gridpulse
+version: '0.1.0'
+config-version: 2
+profile: gridpulse
+model-paths: [models]
+test-paths: [tests]
+models:
+  gridpulse:
+    staging:
+      +materialized: view
+    intermediate:
+      +materialized: view
+    marts:
+      +materialized: table

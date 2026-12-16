@@ -1,0 +1,38 @@
+version: 2
+sources:
+  - name: warehouse
+    description: PostgreSQL facts and dimensions loaded from validated Silver data.
+    schema: warehouse
+    tables:
+      - name: fact_demand
+        description: EIA actual demand and day-ahead published targets.
+        config:
+          loaded_at_field: extracted_at
+        columns:
+          - name: region
+            data_tests:
+              - relationships:
+                  arguments:
+                    to: source('warehouse', 'dim_region')
+                    field: region
+          - name: kind
+            data_tests:
+              - accepted_values:
+                  arguments:
+                    values: ['demand', 'published_forecast']
+      - name: fact_weather
+        description: Open-Meteo ERA5 gridded historical weather proxies.
+        config:
+          loaded_at_field: extracted_at
+      - name: fact_generation
+        description: EIA reported energy by fuel and UTC hour ending.
+      - name: fact_net_generation
+        description: EIA separately reported total hourly net energy.
+      - name: fact_forecast
+        description: GridPulse predictions with known issue and target timestamps.
+      - name: fact_forecast_evaluation
+        description: Calculated holdout metrics by region, model and issue hour.
+      - name: dim_fuel_type
+      - name: dim_region
+      - name: forecast_selection
+        description: Selected model and most recent issue timestamp for each region.
