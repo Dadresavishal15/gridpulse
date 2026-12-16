@@ -41,7 +41,7 @@ def build(destination: Path, server: str, database: str) -> None:
     for path in (destination / REPORT / "definition" / "pages").glob("*/page.json"):
         page = json.loads(path.read_text(encoding="utf-8"))
         page.setdefault("objects", {})["pageRefresh"] = properties(
-            show=literal("true"), duration=literal("60L")
+            show=literal("true"), duration=literal("'PT1M'")
         )
         write(path, page)
 
