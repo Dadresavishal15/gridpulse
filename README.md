@@ -2,6 +2,16 @@
 
 GridPulse is a local data engineering portfolio project for studying electricity demand, generation and weather in five U.S. grid regions. It follows each observation from the original API response through validation, warehouse queries, forecasting and a Power BI report.
 
+## Power BI Dashboard
+
+The Executive Overview compares electricity demand, generation and renewable share across five U.S. grid regions. The interactive report has region and UTC date filters, and the Forecast Performance page compares actual and predicted demand.
+
+![GridPulse Executive Overview in Power BI Desktop with electricity demand, generation, renewable share and forecast error charts](docs/images/gridpulse-power-bi-overview.jpg)
+
+For a short demo, select California ISO on **Executive Overview**, compare actual and predicted demand on **Forecast Performance**, then show a successful GridPulse run in Airflow. The live report reads the latest successful publication from local PostgreSQL.
+
+[Open and refresh the report in Power BI Desktop](powerbi/README.md) · [See the end-to-end verification results](docs/testing_report.md)
+
 ## What it answers
 
 - When did demand peak, and did those peaks coincide with hot weather?
